@@ -1,6 +1,7 @@
 const Category = require('../models/Category');
 const Product = require('../models/Product');
 const { loadCart, formatPrice, MAX_PER_PRODUCT } = require('../utils/shop');
+const { UPLOADS_ENABLED } = require('../utils/upload');
 
 module.exports = async (req, res, next) => {
   // 1. Custom flash messages (no extra library): req.flash(type, msg) to add, req.flash(type) to read.
@@ -24,6 +25,7 @@ module.exports = async (req, res, next) => {
   res.locals.user = req.session.user || null;
   res.locals.formatPrice = formatPrice;
   res.locals.MAX_PER_PRODUCT = MAX_PER_PRODUCT;
+  res.locals.uploadsEnabled = UPLOADS_ENABLED;
   res.locals.currentPath = req.path;
   res.locals.title = 'LAMA Retail';
 

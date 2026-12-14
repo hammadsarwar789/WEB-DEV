@@ -1,9 +1,9 @@
 const jwt = require('jsonwebtoken');
-const config = require('config');
+const { getSecret } = require('./secrets');
 
 // Same payload shape for every API login: { user: { id, role } }, valid for 10 hours
 function makeToken(user) {
-  return jwt.sign({ user: { id: user.id, role: user.role } }, config.get('jwtSecret'), { expiresIn: '10h' });
+  return jwt.sign({ user: { id: user.id, role: user.role } }, getSecret('jwtSecret'), { expiresIn: '10h' });
 }
 
 // What we send back about a user (never the password hash)

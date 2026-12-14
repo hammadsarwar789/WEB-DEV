@@ -34,11 +34,18 @@
                 <textarea id="description" name="description" class="form-control" rows="3" maxlength="1000"><%= p.description %></textarea>
             </div>
 
+            <% if (uploadsEnabled) { %>
             <div class="col-md-6">
                 <label for="images" class="form-label">Upload photos</label>
                 <input type="file" id="images" name="images" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple aria-describedby="images-hint">
                 <div id="images-hint" class="form-text">Up to 5 images, 5 MB each. Uploads go in front of the list on the right.</div>
             </div>
+            <% } else { %>
+            <div class="col-md-6">
+                <p class="form-label mb-1">Photos</p>
+                <p class="form-text mt-0">This host cannot store uploaded files. Paste image links (https://... or /assets/...) in the box, one per line.</p>
+            </div>
+            <% } %>
             <div class="col-md-6">
                 <label for="imageUrls" class="form-label">Photo links (one per line, first = main photo)</label>
                 <textarea id="imageUrls" name="imageUrls" class="form-control font-monospace small" rows="4"><%= p.images.join('\n') %></textarea>

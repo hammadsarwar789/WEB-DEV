@@ -5,7 +5,9 @@ const path = require('path');
 const fs = require('fs');
 
 const UPLOAD_DIR = path.join(__dirname, '..', 'public', 'uploads', 'products');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+// Vercel's serverless functions cannot keep files, so uploads are switched off there (use photo links)
+const UPLOADS_ENABLED = !process.env.VERCEL;
+if (UPLOADS_ENABLED) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const storage = multer.diskStorage({
   destination: UPLOAD_DIR,
@@ -18,6 +20,11 @@ const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024, files: 5 },
   fileFilter: function (req, file, cb) {
+    if (!UPLOADS_ENABLED) {
+      const off = new Error('Photo uploads are not available on this host. Paste image links instead.');
+      off.status = 400;
+      return cb(off);
+    }
     const ok = /\.(jpe?g|png|webp|gif)$/i.test(file.originalname) && /^image\/(jpeg|png|webp|gif)$/.test(file.mimetype);
     if (ok) return cb(null, true);
     const err = new Error('Images only (JPG, PNG, WEBP or GIF)');
@@ -78,4 +85,4 @@ function productFromForm(body, newImages) {
   return { data };
 }
 
-module.exports = { receiveImages, uploadedPaths, removeLocalImages, productFromForm };
+module.exports = { UPLOADS_ENABLED, receiveImages, uploadedPaths, removeLocalImages, productFromForm };

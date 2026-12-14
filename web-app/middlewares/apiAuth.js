@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const config = require('config');
+const { getSecret } = require('../utils/secrets');
 
 // JWT check for the admin REST API: token in the "x-auth-token" header, and role must be admin
 module.exports = function (req, res, next) {
@@ -9,7 +9,7 @@ module.exports = function (req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token, config.get('jwtSecret'));
+    const decoded = jwt.verify(token, getSecret('jwtSecret'));
     if (decoded.user.role !== 'admin') {
       return res.status(403).json({ msg: 'Access denied: Admin only' });
     }

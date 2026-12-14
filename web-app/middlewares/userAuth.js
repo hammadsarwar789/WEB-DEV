@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const config = require('config');
+const { getSecret } = require('../utils/secrets');
 
 // Like apiAuth, but lets ANY logged-in user through (customers and admins).
 module.exports = function (req, res, next) {
@@ -9,7 +9,7 @@ module.exports = function (req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token, config.get('jwtSecret'));
+    const decoded = jwt.verify(token, getSecret('jwtSecret'));
     req.user = decoded.user; // { id, role }
     next();
   } catch (err) {
