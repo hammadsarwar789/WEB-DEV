@@ -1,0 +1,35 @@
+<!-- Hero: campaign video (muted, looping, decorative) -->
+<section class="hero-section" aria-label="A Theory of Company">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" width="720" height="990" aria-hidden="true">
+        <source src="/assets/videos/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay">
+        <h1 class="hero-title">A THEORY OF COMPANY</h1>
+        <div class="hero-btn-group">
+            <a href="#section-new" class="btn btn-light">Shop New In</a>
+            <a href="/shop" class="btn btn-light">Shop All</a>
+        </div>
+    </div>
+</section>
+
+<% if (featuredProducts.length) { %>
+<%- include('partials/catalog-row', { row: { id: 'new', title: 'New', subtitle: '', banner: null, products: featuredProducts, viewAll: '/shop', total: featuredProducts.length } }) %>
+<% } %>
+
+<% rows.forEach(function (r) { %>
+<%- include('partials/catalog-row', { row: {
+      id: r.category.slug,
+      title: r.category.name.toUpperCase(),
+      subtitle: r.category.bannerSubtitle,
+      banner: { desktop: r.category.bannerDesktop, mobile: r.category.bannerMobile },
+      products: r.products,
+      viewAll: '/shop/category/' + r.category.slug,
+      total: r.total
+} }) %>
+<% }) %>
+
+<% if (!featuredProducts.length && !rows.length) { %>
+<div class="container py-5 text-center">
+    <p>No products yet. <a href="/shop">Visit the shop</a>.</p>
+</div>
+<% } %>

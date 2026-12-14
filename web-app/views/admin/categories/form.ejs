@@ -1,0 +1,36 @@
+<% var c = category || { name: '', description: '', bannerDesktop: '', bannerMobile: '', bannerSubtitle: '', sortOrder: 0 }; %>
+<section class="admin-card admin-card--form">
+    <form action="<%= category ? '/admin/categories/edit/' + category.id : '/admin/categories' %>" method="POST">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" name="name" class="form-control" required maxlength="60" value="<%= c.name %>">
+            </div>
+            <div class="col-md-4">
+                <label for="sortOrder" class="form-label">Order in menu</label>
+                <input type="number" id="sortOrder" name="sortOrder" class="form-control" value="<%= c.sortOrder %>">
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="description" class="form-control" rows="2" maxlength="300"><%= c.description %></textarea>
+            </div>
+            <div class="col-md-6">
+                <label for="bannerDesktop" class="form-label">Banner image (desktop)</label>
+                <input type="text" id="bannerDesktop" name="bannerDesktop" class="form-control" value="<%= c.bannerDesktop %>" placeholder="/assets/banners/shoes-desktop.jpg">
+            </div>
+            <div class="col-md-6">
+                <label for="bannerMobile" class="form-label">Banner image (mobile)</label>
+                <input type="text" id="bannerMobile" name="bannerMobile" class="form-control" value="<%= c.bannerMobile %>">
+            </div>
+            <div class="col-md-6">
+                <label for="bannerSubtitle" class="form-label">Banner subtitle</label>
+                <input type="text" id="bannerSubtitle" name="bannerSubtitle" class="form-control" value="<%= c.bannerSubtitle %>" placeholder="WEARING NOW">
+            </div>
+            <div class="col-12 form-text">Leave the desktop banner empty to keep this category off the homepage (it stays in the menu and shop).</div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-dark"><%= category ? 'Save changes' : 'Create category' %></button>
+            <a href="/admin/categories" class="btn btn-outline-dark">Cancel</a>
+        </div>
+    </form>
+</section>

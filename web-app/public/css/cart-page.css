@@ -1,0 +1,338 @@
+/* ==========================================================================
+   css/cart-page.css - Assignment 3: cart page (cart.html) and checkout page (checkout.html)
+   Page columns come from the Bootstrap grid in the HTML; this file styles the cart lines
+   (CSS Grid), the order summary box and the checkout form.
+   ========================================================================== */
+
+.cart-page,
+.checkout-page {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-12);
+    min-height: 50vh;
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    margin-bottom: var(--space-2);
+}
+
+.cart-page-count {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+}
+
+.cart-page-empty {
+    padding: var(--space-10) 0;
+}
+
+.cart-page-empty p {
+    font-size: var(--font-size-md);
+    margin-bottom: var(--space-5);
+}
+
+/* 1. Cart lines: CSS Grid. Phones: photo | details stacked; from 768px: one row with columns */
+.cart-lines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.cart-line,
+.cart-lines-head {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    grid-template-areas:
+        "img info   remove"
+        "img price  price"
+        "img qty    total";
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    align-items: center;
+}
+
+.cart-line {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cart-lines-head {
+    display: none;
+}
+
+.cart-line__img     { grid-area: img; width: 80px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; align-self: start; }
+.cart-line__info    { grid-area: info; }
+.cart-line__price   { grid-area: price; }
+.cart-line__qty     { grid-area: qty; width: 120px; }
+.cart-line__total   { grid-area: total; font-weight: 500; text-align: right; }
+.cart-line__remove  { grid-area: remove; justify-self: end; }
+
+.cart-line__name {
+    color: var(--color-text-main);
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.cart-line__name:hover {
+    text-decoration: underline;
+}
+
+.cart-line__variant,
+.cart-line__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.cart-line__qty .form-control {
+    padding-left: 0;
+    padding-right: 0;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.cart-line__qty .form-control::-webkit-outer-spin-button,
+.cart-line__qty .form-control::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cart-line__remove {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+}
+
+.cart-line__remove:hover {
+    color: var(--color-sale);
+    border-color: var(--color-sale);
+}
+
+.cart-clear-btn {
+    padding-left: 0;
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+    .cart-line,
+    .cart-lines-head {
+        grid-template-columns: 80px minmax(0, 1fr) 110px 130px 110px 32px;
+        grid-template-areas: "img info price qty total remove";
+    }
+
+    .cart-lines-head {
+        display: grid;
+        padding-bottom: var(--space-2);
+        font-size: var(--font-size-xs);
+        text-transform: uppercase;
+        letter-spacing: var(--letter-spacing-wide);
+        color: var(--color-text-muted);
+    }
+
+    .cart-lines-head span:first-child {
+        grid-column: 1 / 3;
+    }
+
+    .cart-line__label {
+        /* on wide screens the column headings say "Price" / "Total" */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+/* 2. Order summary box (cart + checkout) */
+.order-summary {
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    padding: var(--space-6);
+}
+
+.order-summary__title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    margin-bottom: var(--space-4);
+}
+
+.order-summary__rows {
+    margin: 0 0 var(--space-4);
+}
+
+.order-summary__rows div {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+}
+
+.order-summary__rows dt {
+    font-weight: 300;
+}
+
+.order-summary__rows dd {
+    margin: 0;
+}
+
+.order-summary__total {
+    border-top: 1px solid var(--color-border-dark);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+.order-summary__total dt {
+    font-weight: 600 !important;
+}
+
+.order-summary__note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* 3. Checkout form + item list */
+.checkout-fieldset {
+    border: 1px solid var(--color-border);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.checkout-fieldset legend {
+    float: none;
+    width: auto;
+    padding: 0 var(--space-2);
+    margin-bottom: 0;
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.checkout-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+    font-size: var(--font-size-sm);
+}
+
+.order-confirmed {
+    border: 1px solid var(--color-success);
+    background: #f0fdf4;
+    padding: var(--space-6);
+    margin: var(--space-4) 0 var(--space-8);
+}
+
+.order-confirmed h2 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    color: var(--color-success);
+}
+
+/* Text-style buttons/links on these pages use the site's black, not Bootstrap's blue */
+.cart-page .btn-link,
+.checkout-page .btn-link {
+    color: var(--color-text-main);
+}
+
+/* ==========================================================================
+   Assignment 4: log in / create account / my account / log-in box at checkout
+   ========================================================================== */
+.account-page {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-12);
+    min-height: 50vh;
+}
+
+.auth-card {
+    max-width: 460px;
+}
+
+.auth-card__intro,
+.auth-card__switch {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+}
+
+.auth-card__switch {
+    margin-top: var(--space-5);
+}
+
+.auth-card__switch a,
+.order-confirmed a:not(.btn) {
+    color: var(--color-text-main);
+}
+
+.login-required {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-light);
+    padding: var(--space-6);
+}
+
+.orders-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 760px;
+}
+
+.order-card {
+    border: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-4);
+}
+
+.order-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+}
+
+.order-card__head span {
+    color: var(--color-text-muted);
+    margin-right: auto;
+}
+
+.order-card__items {
+    margin: 0;
+    padding-left: var(--space-5);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+/* a small dot on the account icon when someone is logged in */
+.header-auth-link.is-logged-in {
+    position: relative;
+}
+
+.header-auth-link.is-logged-in::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+}

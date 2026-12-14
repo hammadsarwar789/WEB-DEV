@@ -1,0 +1,207 @@
+/* ==========================================================================
+   css/shop.css - styles for what the Express/EJS version adds to the midterm design:
+   flash messages, shop page (chips, sort, pagination), quick-add size on cards,
+   server-side cart forms, order status badges.
+   ========================================================================== */
+
+/* Flash messages (middlewares/global.js) */
+.flash-messages {
+    padding-top: var(--space-4);
+}
+
+.flash-alert {
+    border-radius: 0;
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-2);
+}
+
+/* Header: admin shortcut + "logged in" dot on the account icon */
+.header-admin-link {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-main);
+    border: 1px solid var(--color-border-dark);
+    padding: 2px 8px;
+    margin-right: var(--space-1);
+    text-decoration: none;
+}
+
+.header-auth-link.is-logged-in {
+    position: relative;
+}
+
+.header-auth-link.is-logged-in::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    bottom: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Mega menu: the column heading is a link to the category page */
+.shop-panel__heading a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.shop-panel__colour {
+    color: var(--color-text-muted);
+    font-size: 0.85em;
+}
+
+.shop-panel__all {
+    font-weight: 500;
+    text-decoration: underline !important;
+}
+
+.shop-accordion__title a {
+    color: inherit;
+}
+
+/* Mini cart: Remove is a small form (POST /cart/remove) */
+.mini-cart__remove-form {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+/* Product cards: the image is a link; quick-add size select */
+a.product-image-box {
+    display: block;
+}
+
+.card-add-form {
+    margin-top: var(--space-2);
+}
+
+.card-size-select {
+    font-size: var(--font-size-xs);
+    border-radius: 0;
+    margin-bottom: var(--space-1);
+}
+
+/* Shop page */
+.shop-page {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-12);
+    min-height: 60vh;
+}
+
+.shop-intro {
+    color: var(--color-text-muted);
+    max-width: 640px;
+}
+
+.shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 var(--space-3);
+}
+
+.shop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.shop-chip {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border-dark);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-main);
+    text-decoration: none;
+}
+
+.shop-chip:hover,
+.shop-chip.active {
+    background: var(--color-text-main);
+    color: var(--color-white);
+}
+
+.shop-sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.shop-sort__label {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.shop-sort .form-select {
+    border-radius: 0;
+    min-width: 190px;
+}
+
+.shop-grid {
+    margin-bottom: var(--space-8);
+}
+
+.shop-pagination .page-link {
+    color: var(--color-text-main);
+    border-radius: 0 !important;
+}
+
+.shop-pagination .page-item.active .page-link {
+    background: var(--color-text-main);
+    border-color: var(--color-text-main);
+    color: var(--color-white);
+}
+
+/* Cart page: the [-]/[+] buttons are submit buttons of a small form */
+.cart-line__remove-form {
+    grid-area: remove;
+    justify-self: end;
+}
+
+.cart-line__qty .form-control[readonly] {
+    background: var(--color-white);
+}
+
+/* Checkout: photo | name | price rows */
+.checkout-item {
+    align-items: center;
+}
+
+.checkout-item img {
+    width: 48px;
+    height: 64px;
+    object-fit: cover;
+}
+
+.checkout-item span {
+    flex: 1;
+}
+
+.checkout-items {
+    margin-top: var(--space-4);
+}
+
+/* Order status badges (My account) */
+.order-status {
+    text-transform: uppercase;
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-wide);
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    margin-right: 0 !important;
+}
+
+.order-status--pending   { color: #9a6700 !important; }
+.order-status--shipped   { color: #0b5cad !important; }
+.order-status--delivered { color: var(--color-success) !important; }
+.order-status--cancelled { color: var(--color-sale) !important; }

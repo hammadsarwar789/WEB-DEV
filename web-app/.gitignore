@@ -1,0 +1,7 @@
+node_modules/
+config/local.json
+config/local-*.json
+.env
+# product photos uploaded from the admin panel (the folder itself is kept)
+public/uploads/products/*
+!public/uploads/products/.gitkeep

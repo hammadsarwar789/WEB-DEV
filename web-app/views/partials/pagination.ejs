@@ -1,0 +1,20 @@
+<%# Page links. Needs: currentPage, totalPages, baseQuery (object of other query params) %>
+<% if (totalPages > 1) {
+     function pageHref(n) { var q = new URLSearchParams(Object.assign({}, baseQuery, { page: n })); return '?' + q.toString(); }
+%>
+<nav aria-label="Pages">
+    <ul class="pagination justify-content-center shop-pagination">
+        <li class="page-item<%= currentPage === 1 ? ' disabled' : '' %>">
+            <a class="page-link" href="<%= pageHref(currentPage - 1) %>" aria-label="Previous page">&lsaquo;</a>
+        </li>
+        <% for (var i = 1; i <= totalPages; i++) { %>
+        <li class="page-item<%= i === currentPage ? ' active' : '' %>">
+            <a class="page-link" href="<%= pageHref(i) %>"<%- i === currentPage ? ' aria-current="page"' : '' %>><%= i %></a>
+        </li>
+        <% } %>
+        <li class="page-item<%= currentPage === totalPages ? ' disabled' : '' %>">
+            <a class="page-link" href="<%= pageHref(currentPage + 1) %>" aria-label="Next page">&rsaquo;</a>
+        </li>
+    </ul>
+</nav>
+<% } %>

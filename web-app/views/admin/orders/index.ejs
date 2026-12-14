@@ -1,0 +1,31 @@
+<section class="admin-card">
+    <div class="admin-card__head">
+        <ul class="nav nav-pills admin-filter">
+            <li class="nav-item"><a class="nav-link<%= !status ? ' active' : '' %>" href="/admin/orders">All</a></li>
+            <% statuses.forEach(function (s) { %>
+            <li class="nav-item"><a class="nav-link<%= status === s ? ' active' : '' %>" href="/admin/orders?status=<%= s %>"><%= s %></a></li>
+            <% }) %>
+        </ul>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                <% if (orders.length === 0) { %>
+                <tr><td colspan="7" class="text-center text-muted py-4">No orders.</td></tr>
+                <% } %>
+                <% orders.forEach(function (o) { %>
+                <tr>
+                    <td>#<%= o.id.slice(-6).toUpperCase() %></td>
+                    <td><%= o.user ? o.user.name : '(deleted user)' %><br><small class="text-muted"><%= o.user ? o.user.email : '' %></small></td>
+                    <td><%= o.createdAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+                    <td><%= o.items.reduce(function (s, i) { return s + i.quantity; }, 0) %></td>
+                    <td><%= formatPrice(o.total) %></td>
+                    <td><span class="status status--<%= o.status %>"><%= o.status %></span></td>
+                    <td class="text-end"><a href="/admin/orders/<%= o.id %>" class="btn btn-sm btn-outline-dark">Details</a></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</section>

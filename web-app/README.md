@@ -1,0 +1,179 @@
+# web-app — LAMA Retail store on Express + EJS + MongoDB
+
+**Muhammad Hammad Sarwar · FA24-BCS-068**
+
+My midterm site (the LAMA Retail replica in [`../midterm`](../midterm)) rebuilt on the course's MERN
+`web-app` structure ([mua22/mern-fullstack-ecommerce-boilerplate](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/tree/main/web-app)):
+
+- an Express server that renders the shop with **EJS**,
+- data in **MongoDB** through **Mongoose** models,
+- a **session-login admin panel** at `/admin`,
+- a **JWT-protected REST API** at `/api`.
+
+The look is the midterm's: the same CSS files, header, mega menu, hero video, product cards, footer and photos.
+Products, categories, the cart, accounts and orders now come from the server instead of a JavaScript array and `localStorage`.
+
+![Home page](docs/screenshots/home.png)
+
+| Shop page | Product page |
+|---|---|
+| ![Shop](docs/screenshots/shop.png) | ![Product](docs/screenshots/product.png) |
+
+## What changed from the midterm
+
+| Midterm (static HTML + JS) | web-app (Express + EJS + MongoDB) |
+|---|---|
+| `index.html`, `product.html`, `checkout.html` | `views/index.ejs`, `views/shop/*.ejs`, one shared `views/layout.ejs` |
+| Header and footer copied into every page | `views/partials/header.ejs` and `footer.ejs` |
+| Products in `js/data.js` | `Product` and `Category` collections; first fill from `data/catalogue.json` |
+| "Shop by Category" mega menu typed by hand (K = 5 columns) | One column per category in the database, listing its products |
+| Cards built by `js/products.js` | `views/partials/product-card.ejs`, rendered on the server |
+| Cart in JavaScript / `localStorage` | Cart in a cookie; prices are always read from the database |
+| Limit of 2 per product (N = 68 → (68 mod 4) + 2) | The same limit, checked on the server (`utils/shop.js`) |
+| Checkout form checked with HTML5 only | HTML5 checks, then the same regular expressions again on the server; the order is saved |
+| – | Register, log in and log out (bcrypt + sessions), and a "My account" page listing your orders |
+| – | Admin panel for products (photo upload), categories and orders (status), plus change password |
+| – | REST API with JWT, and `postman_collection.json` |
+
+## Run it on your computer
+
+**Requirements:** Node.js 20.19+ (22 LTS recommended) and MongoDB running locally.
+
+```bash
+cd web-app
+npm install
+node seed.js        # sample data: 5 categories, 23 products, 2 accounts (wipes the local database first)
+npm run dev         # http://localhost:5000  (or: npm start)
+```
+
+| Role | Email | Password (local seed only) |
+|---|---|---|
+| Admin | `admin@example.com` | `password123` |
+| Customer | `user@example.com` | `password123` |
+
+You can skip `seed.js`. When the server starts with an empty database, it adds the catalogue by itself (no accounts).
+
+## Project structure
+
+```text
+web-app/
+├── config/             default.json + custom-environment-variables.json (env vars override the file)
+├── data/catalogue.json the LAMA catalogue: 5 categories (with homepage banners) and 23 products
+├── docs/screenshots/
+├── middlewares/        logger (method, URL, status, time), global (flash, user, menu, cart),
+│                       auth (session: ensureAuthenticated / ensureAdmin), apiAuth (JWT, admin), userAuth (JWT, any user)
+├── models/             User, Category, Product (name + colour → slug, sizes, images, featured), Order
+├── public/             the midterm's css/, assets/ (photos, banners, hero video), js/, and uploads/products/
+├── routes/
+│   ├── index.js        home page: "New" row (featured) + a row per category that has a banner
+│   ├── auth/           register / login / logout
+│   ├── shop/           shop + category + product pages, cart, checkout, my account
+│   ├── admin/          dashboard, products, categories, orders, change password (EJS admin)
+│   └── api/            JWT REST API (admin) + shop.js (customer API)
+├── utils/              cart and price helpers, photo upload, JWT helper, start-up setup
+├── views/              layout.ejs, admin-layout.ejs, partials/, shop/, auth/, admin/
+├── postman_collection.json
+├── seed.js
+└── server.js           middleware order, route mounting, connects to MongoDB, then listens
+```
+
+### How a request flows (`server.js`)
+
+1. The request logger, then body parsers and static files from `public/`.
+2. Cookies, then the session (stored in MongoDB with `connect-mongo`).
+3. The global middleware: flash messages, the current user, menu categories and the cart.
+4. Shop routes (`/`, `/shop`, `/product/:slug`, `/cart`, `/checkout`, `/account`, `/auth`), then admin routes (`/admin`, guarded by `ensureAdmin`), then API routes (`/api`).
+5. A JSON 404 for unknown `/api` routes, the 404 page for everything else, and an error handler.
+
+## Pages
+
+| URL | What |
+|---|---|
+| `/` | Hero video, "New" row, Shoes / Jackets & Coats / Sweaters & Cardigans / Bags rows with banners |
+| `/shop?q=&sort=&page=` | All products: search, sort (featured, price, name), 12 per page |
+| `/shop/category/:slug` | One category |
+| `/product/:slug` | Photos, sizes, quantity (max 2), description, "You may also like" |
+| `/cart` | Change quantities, remove, empty, order summary (free shipping from Rs. 2,500, otherwise Rs. 250) |
+| `/checkout` | Log in first, then contact and delivery form; places the order |
+| `/account` | My orders with their status, and log out |
+| `/auth/login`, `/auth/register` | Accounts (password at least 8 characters, stored as a bcrypt hash) |
+| `/admin` | Dashboard, products, categories, orders and change password (admins only) |
+
+## REST API
+
+Base URL `/api`. Protected routes need the header `x-auth-token: <TOKEN>`.
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/auth` | – | Admin log in, returns `{ token }` |
+| POST | `/api/auth/change-password` | admin | `currentPassword`, `newPassword` |
+| GET | `/api/products` | – | All products (`?featured=true` for featured only) |
+| GET | `/api/products/:id` | – | One product |
+| POST | `/api/products` | admin | JSON or multipart: `name`, `color`, `price`, `category`, `sizes`, `description`, `featured`, `imageUrls`, files in `images` |
+| PUT | `/api/products/:id` | admin | Change any of those fields |
+| DELETE | `/api/products/:id` | admin | Delete |
+| GET | `/api/categories` | – | All categories |
+| POST | `/api/categories` | admin | `name`, `description`, `bannerDesktop`, `bannerMobile`, `bannerSubtitle`, `sortOrder` |
+| DELETE | `/api/categories/:id` | admin | Delete (refused with 409 while it still has products) |
+| GET | `/api/orders` · `/api/orders/:id` | admin | Orders |
+| PUT | `/api/orders/:id/status` | admin | `pending` / `shipped` / `delivered` / `cancelled` |
+| POST | `/api/shop/register` · `/api/shop/login` | – | Customer account, returns `{ token, user }` |
+| GET | `/api/shop/me` | user | Current user |
+| GET | `/api/shop/home` | – | `{ categories, featured }` |
+| GET | `/api/shop/products?category=&search=&page=` | – | `{ products, page, totalPages, total }` |
+| GET | `/api/shop/products/:idOrSlug` | – | One product |
+| POST | `/api/shop/orders` | user | `items: [{ productId, size, quantity }]`, `shippingInfo: { fullName, phone, address, city }` |
+| GET | `/api/shop/orders` | user | My orders |
+
+Status codes:
+
+- **200 / 201**: success.
+- **400**: invalid input.
+- **401**: no token, or the token is invalid.
+- **403**: you are logged in but not an admin.
+- **404**: not found.
+- **409**: duplicate, or the category is still in use.
+
+Import `postman_collection.json` into Postman and set `baseUrl`. The login requests save their token for the requests after them.
+
+## Put it online for free (Render + MongoDB Atlas)
+
+The repository has a [`render.yaml`](../render.yaml) blueprint at its root, so Render can set the app up from it.
+
+**1. Database: MongoDB Atlas (free M0 cluster)**
+
+1. Sign up at <https://www.mongodb.com/cloud/atlas/register> and create a free **M0** cluster.
+2. *Database Access* → add a database user with a password.
+3. *Network Access* → add `0.0.0.0/0`. Render's free plan has no fixed IP address, so this setting is needed.
+4. *Connect* → *Drivers* → copy the connection string, and add the database name `lama-store` before the `?`:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/lama-store?retryWrites=true&w=majority`
+
+**2. App: Render (free web service)**
+
+1. Push this repository to GitHub.
+2. Sign up at <https://render.com> with GitHub. Choose **New → Blueprint**, then pick the `WEB-DEV` repository.
+3. Render reads `render.yaml` and asks for three values:
+   - `LAMA_MONGO_URI`: the Atlas string from step 1.
+   - `LAMA_ADMIN_EMAIL` and `LAMA_ADMIN_PASSWORD`: your admin login (at least 8 characters, not `password123`).
+
+   The two secrets are generated by Render.
+4. **Apply**. On first start the server fills the empty database with the catalogue and creates your admin account.
+   The site is then live at `https://lama-store-XXXX.onrender.com`. Every `git push` deploys again.
+
+**Free-plan limits to know**
+
+- The service sleeps after 15 minutes without visits. The first visit after that takes about 30–60 seconds.
+- Files uploaded from the admin panel are lost when the service restarts, because the free plan has no permanent disk.
+  For photos that must stay, paste an image link in **Photo links** instead.
+- Never commit real passwords or connection strings. They belong only in Render's *Environment* settings.
+
+## Security notes
+
+- Passwords are bcrypt hashes. Login takes the same time for an unknown email and for a wrong password.
+- A new session is started at login, so an old session ID cannot be reused (session fixation).
+- Cookies are `httpOnly` and `SameSite=Lax`, and `Secure` in production. Log out is a POST request.
+- Prices and totals are always calculated from the database. A tampered cart cookie or API body cannot change them.
+- Every form is checked again on the server. EJS escapes all output with `<%= %>`.
+- After login you are only sent to a page on this site (`?next=` cannot point to another site).
+- Uploads must be images of at most 5 MB. A product's old photos are deleted when it is edited or deleted.
+- In production the server refuses to start without its own `LAMA_JWT_SECRET` and `LAMA_SESSION_SECRET`.

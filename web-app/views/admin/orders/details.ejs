@@ -1,0 +1,53 @@
+<div class="row g-4">
+    <div class="col-lg-8">
+        <section class="admin-card">
+            <h2>Items</h2>
+            <div class="table-responsive">
+                <table class="table admin-table align-middle">
+                    <thead><tr><th>Product</th><th>Size</th><th>Price</th><th>Qty</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                        <% order.items.forEach(function (item) { %>
+                        <tr>
+                            <td>
+                                <% if (item.product) { %><a href="/product/<%= item.product.slug %>" target="_blank" rel="noopener"><%= item.name %></a><% } else { %><%= item.name %> <small class="text-muted">(deleted)</small><% } %>
+                                <br><small class="text-muted"><%= item.color %></small>
+                            </td>
+                            <td><%= item.size || '-' %></td>
+                            <td><%= formatPrice(item.price) %></td>
+                            <td><%= item.quantity %></td>
+                            <td class="text-end"><%= formatPrice(item.price * item.quantity) %></td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="4" class="text-end">Subtotal</td><td class="text-end"><%= formatPrice(order.subtotal) %></td></tr>
+                        <tr><td colspan="4" class="text-end">Shipping</td><td class="text-end"><%= order.shipping === 0 ? 'Free' : formatPrice(order.shipping) %></td></tr>
+                        <tr><th colspan="4" class="text-end">Total</th><th class="text-end"><%= formatPrice(order.total) %></th></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="admin-card">
+            <h2>Status</h2>
+            <p><span class="status status--<%= order.status %>"><%= order.status %></span></p>
+            <form action="/admin/orders/status/<%= order.id %>" method="POST" class="d-flex gap-2">
+                <label for="status" class="visually-hidden">New status</label>
+                <select id="status" name="status" class="form-select form-select-sm">
+                    <% statuses.forEach(function (s) { %><option value="<%= s %>"<%= order.status === s ? ' selected' : '' %>><%= s %></option><% }) %>
+                </select>
+                <button type="submit" class="btn btn-sm btn-dark">Update</button>
+            </form>
+        </section>
+        <section class="admin-card">
+            <h2>Customer</h2>
+            <p class="mb-1"><strong><%= order.user ? order.user.name : '(deleted user)' %></strong></p>
+            <p class="text-muted small"><%= order.user ? order.user.email : '' %></p>
+            <h2 class="mt-3">Delivery</h2>
+            <p class="mb-0"><%= order.shippingInfo.fullName %><br><%= order.shippingInfo.phone %><br><%= order.shippingInfo.address %><br><%= order.shippingInfo.city %></p>
+            <p class="text-muted small mt-3 mb-0">Placed <%= order.createdAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) %></p>
+        </section>
+        <a href="/admin/orders" class="btn btn-outline-dark btn-sm">&larr; All orders</a>
+    </div>
+</div>

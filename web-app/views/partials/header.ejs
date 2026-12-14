@@ -1,0 +1,167 @@
+<!-- Announcement bar (rotated by js/slider.js) -->
+<aside class="announcement-bar" aria-label="Store Announcements">
+    <div class="container">
+        <div class="announcement-slider">
+            <div class="announcement-slide active">
+                <a href="/shop">FREE SHIPPING ON ORDERS ABOVE RS. 2500</a>
+            </div>
+            <div class="announcement-slide">
+                <a href="/shop">NEW IN: FALL WINTER '26 COLLECTION NOW LIVE</a>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="navbar navbar-expand-lg flex-nowrap header-inner">
+
+            <!-- Left: hamburger (mobile) opens the Bootstrap offcanvas drawer -->
+            <div class="header-left">
+                <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open mobile navigation menu" data-bs-toggle="offcanvas" data-bs-target="#mobileDrawer" aria-controls="mobileDrawer">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+
+            <!-- Center: logo -->
+            <div class="header-logo">
+                <a href="/" class="navbar-brand" aria-label="Lama Retail Homepage">
+                    <picture>
+                        <source srcset="/assets/logo/logo.webp" type="image/webp">
+                        <img src="/assets/logo/logo.png" alt="Lama Retail Logo" width="140" height="46">
+                    </picture>
+                </a>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Desktop Primary Navigation">
+                <!-- WOMAN / MAN / SHOES ... drop-downs (drawn by js/menu.js from js/data.js) -->
+                <ul class="navbar-nav nav-list" id="desktopNavList"></ul>
+
+                <!-- "Shop by Category" mega menu: one column per category in the database (K = 5),
+                     opens on :hover / :focus-within (css/mega-menu.css), from BP = 668px -->
+                <ul class="navbar-nav shop-nav">
+                    <li class="nav-item shop-menu">
+                        <a class="nav-link shop-menu__link" href="/shop" aria-haspopup="true">Shop by Category</a>
+                        <div class="shop-panel" id="shop-panel">
+                            <div class="container shop-panel__grid">
+                                <% menuColumns.forEach(function (col) { %>
+                                <div class="shop-panel__col">
+                                    <h2 class="shop-panel__heading" id="shop-heading-<%= col.category.slug %>">
+                                        <a href="/shop/category/<%= col.category.slug %>"><%= col.category.name %></a>
+                                    </h2>
+                                    <ul class="shop-panel__list" aria-labelledby="shop-heading-<%= col.category.slug %>">
+                                        <% col.products.forEach(function (p) { %>
+                                        <li><a href="/product/<%= p.slug %>"><%= p.name %> <span class="shop-panel__colour"><%= p.color %></span></a></li>
+                                        <% }) %>
+                                        <li><a href="/shop/category/<%= col.category.slug %>" class="shop-panel__all">View all</a></li>
+                                    </ul>
+                                </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Right: search, account, cart -->
+            <div class="header-right d-flex align-items-center gap-1">
+                <button type="button" id="searchTriggerBtn" class="header-icon-btn" aria-label="Open search dialog" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <% if (user && user.role === 'admin') { %>
+                <a href="/admin" class="header-admin-link" title="Admin panel">Admin</a>
+                <% } %>
+
+                <a href="<%= user ? '/account' : '/auth/login' %>" class="header-icon-btn header-auth-link<%= user ? ' is-logged-in' : '' %>"
+                   aria-label="<%= user ? 'My account (' + user.name + ')' : 'Log in to customer account' %>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <!-- Cart icon: a real link to /cart; js/shop.js opens the mini cart instead -->
+                <a href="/cart" id="cartTriggerBtn" class="header-icon-btn" aria-label="Cart, <%= cart.count %> item<%= cart.count === 1 ? '' : 's' %>" aria-controls="miniCart" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="headerCartBadge" class="cart-count-badge badge rounded-pill text-bg-dark" data-count="<%= cart.count %>"><%= cart.count %></span>
+                </a>
+
+                <!-- Mini cart under the cart icon -->
+                <div id="miniCart" class="mini-cart" role="region" aria-label="Mini cart" hidden>
+                    <p class="mini-cart__title">Your cart</p>
+                    <% if (cart.lines.length === 0) { %>
+                    <p class="mini-cart__empty">Your cart is empty.</p>
+                    <% } else { %>
+                    <ul class="mini-cart__list">
+                        <% cart.lines.forEach(function (line) { %>
+                        <li class="mini-cart__item">
+                            <span class="mini-cart__name"><%= line.product.name %><% if (line.size) { %> / <%= line.size %><% } %> &times; <%= line.quantity %></span>
+                            <span class="mini-cart__price"><%= formatPrice(line.lineTotal) %></span>
+                            <form action="/cart/remove" method="POST" class="mini-cart__remove-form">
+                                <input type="hidden" name="key" value="<%= line.key %>">
+                                <input type="hidden" name="back" value="<%= currentPath %>">
+                                <button type="submit" class="mini-cart__remove btn btn-link p-0">Remove</button>
+                            </form>
+                        </li>
+                        <% }) %>
+                    </ul>
+                    <% } %>
+                    <p class="mini-cart__total"><span>Total</span> <strong><%= formatPrice(cart.subtotal) %></strong></p>
+                    <a href="/cart" class="btn btn-outline-dark w-100 mb-2">View cart</a>
+                    <a href="/checkout" class="btn btn-dark w-100 mini-cart__checkout">Checkout</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Full-width search overlay: a normal GET form to /shop?q= -->
+    <div id="searchOverlay" class="search-overlay" role="region" aria-label="Site Search">
+        <div class="container">
+            <form id="searchForm" class="search-form" action="/shop" method="GET" role="search">
+                <input type="search" id="searchInput" name="q" class="search-input"
+                       placeholder="SEARCH PRODUCTS OR COLOURS..." aria-label="Search term" autocomplete="off" maxlength="60">
+                <button type="submit" class="search-submit-btn">Search</button>
+                <button type="button" id="searchCloseBtn" class="search-close-btn" aria-label="Close search overlay">&times;</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile slide-in drawer (Bootstrap offcanvas) -->
+<aside id="mobileDrawer" class="offcanvas offcanvas-start mobile-drawer" tabindex="-1" aria-label="Navigation Menu">
+    <div class="mobile-drawer-header">
+        <span class="mobile-drawer-title">MENU</span>
+        <button type="button" id="mobileDrawerClose" class="mobile-drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-nav-content">
+        <!-- The same categories as a <details> accordion (below BP = 668px) -->
+        <nav class="shop-accordion" aria-label="Shop by Category">
+            <p class="shop-accordion__title">Shop by Category</p>
+            <% menuColumns.forEach(function (col) { %>
+            <details class="shop-accordion__group">
+                <summary><%= col.category.name %></summary>
+                <ul>
+                    <% col.products.forEach(function (p) { %>
+                    <li><a href="/product/<%= p.slug %>"><%= p.name %> - <%= p.color %></a></li>
+                    <% }) %>
+                    <li><a href="/shop/category/<%= col.category.slug %>">View all <%= col.category.name %></a></li>
+                </ul>
+            </details>
+            <% }) %>
+            <p class="shop-accordion__title mt-3"><a href="<%= user ? '/account' : '/auth/login' %>"><%= user ? 'My account' : 'Log in / Register' %></a></p>
+        </nav>
+
+        <div id="mobileDrawerNav"></div>
+    </div>
+</aside>

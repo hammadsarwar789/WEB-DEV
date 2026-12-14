@@ -1,0 +1,44 @@
+<%# One homepage row: optional banner, title bar, sideways-scrolling cards. Needs: row = { id, title, subtitle, banner, products, viewAll, total } %>
+<section class="catalog-row-section" id="section-<%= row.id %>">
+    <% if (row.banner && row.banner.desktop) { %>
+    <div class="category-banner">
+        <picture>
+            <% if (row.banner.mobile) { %><source media="(max-width: 767px)" srcset="<%= row.banner.mobile %>"><% } %>
+            <img src="<%= row.banner.desktop %>" alt="<%= row.title %>" width="1920" height="750" loading="lazy" decoding="async">
+        </picture>
+        <div class="category-banner-overlay">
+            <span class="category-banner-badge">NEW</span>
+            <h2 class="category-banner-title"><%= row.title %></h2>
+            <% if (row.subtitle) { %><p class="category-banner-subtitle"><%= row.subtitle %></p><% } %>
+            <div class="category-banner-btns">
+                <a href="<%= row.viewAll %>" class="btn btn-light">Shop <%= row.title.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }) %></a>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <div class="container">
+        <div class="row-header-bar">
+            <div>
+                <h2 class="row-main-title"><%= row.title %></h2>
+                <% if (row.subtitle && !(row.banner && row.banner.desktop)) { %><span class="row-sub-title"><%= row.subtitle %></span><% } %>
+            </div>
+            <a class="row-view-all-link" href="<%= row.viewAll %>">View all</a>
+        </div>
+
+        <!-- Arrows are wired up by js/shop.js. 2 cards on phones, 3 from 768px, 4 from 992px, 5 from 1200px -->
+        <div class="carousel-wrapper">
+            <button type="button" class="carousel-nav-btn carousel-nav-prev" aria-label="Previous <%= row.title %> products">&#8249;</button>
+            <div class="carousel-track row flex-nowrap row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <% row.products.forEach(function (product) { %>
+                <div class="col"><%- include('product-card', { product: product }) %></div>
+                <% }) %>
+            </div>
+            <button type="button" class="carousel-nav-btn carousel-nav-next" aria-label="Next <%= row.title %> products">&#8250;</button>
+        </div>
+
+        <div class="row-bottom-action">
+            <a class="btn btn-outline-dark" href="<%= row.viewAll %>">View all <%= row.total %> products</a>
+        </div>
+    </div>
+</section>

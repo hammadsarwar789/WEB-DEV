@@ -1,0 +1,30 @@
+# Render Blueprint: deploys web-app/ (the LAMA store, Express + EJS + MongoDB) as a free web service.
+# Render -> New -> Blueprint -> pick this repository. It asks for the values marked "sync: false".
+services:
+  - type: web
+    name: lama-store
+    runtime: node
+    plan: free
+    rootDir: web-app
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/categories
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # MongoDB Atlas connection string, e.g. mongodb+srv://USER:PASS@cluster0.xxxxx.mongodb.net/lama-store?retryWrites=true&w=majority
+      - key: LAMA_MONGO_URI
+        sync: false
+      # Random secrets, made by Render
+      - key: LAMA_JWT_SECRET
+        generateValue: true
+      - key: LAMA_SESSION_SECRET
+        generateValue: true
+      # The first admin account (created on start-up if there is no admin yet)
+      - key: LAMA_ADMIN_EMAIL
+        sync: false
+      - key: LAMA_ADMIN_PASSWORD
+        sync: false

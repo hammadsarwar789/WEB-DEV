@@ -1,0 +1,47 @@
+<%
+  function sortLink(field, label) {
+    var order = sortField === field && sortOrder === 'asc' ? 'desc' : 'asc';
+    var arrow = sortField === field ? (sortOrder === 'asc' ? ' ↑' : ' ↓') : '';
+    return '<a href="/admin/categories?sort=' + field + '&order=' + order + '" class="sort-link">' + label + arrow + '</a>';
+  }
+%>
+<section class="admin-card">
+    <div class="admin-card__head">
+        <p class="text-muted small mb-0">Each category is a column of the "Shop by Category" mega menu. One with a banner also gets a row on the homepage.</p>
+        <a href="/admin/categories/new" class="btn btn-dark btn-sm">+ Add category</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th><%- sortLink('sortOrder', 'Order') %></th>
+                    <th><%- sortLink('name', 'Name') %></th>
+                    <th>Slug</th>
+                    <th>Products</th>
+                    <th>Homepage row</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% categories.forEach(function (c) { %>
+                <tr>
+                    <td><%= c.sortOrder %></td>
+                    <td><a href="/shop/category/<%= c.slug %>" target="_blank" rel="noopener"><strong><%= c.name %></strong></a><br><small class="text-muted"><%= c.description %></small></td>
+                    <td><code><%= c.slug %></code></td>
+                    <td><%= countOf[c.id] || 0 %></td>
+                    <td><%= c.bannerDesktop ? 'Yes' : 'No' %></td>
+                    <td class="text-end text-nowrap">
+                        <a href="/admin/categories/edit/<%= c.id %>" class="btn btn-sm btn-outline-dark">Edit</a>
+                        <form action="/admin/categories/delete/<%= c.id %>" method="POST" class="d-inline" data-confirm="Delete the category <%= c.name %>?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+                <% if (categories.length === 0) { %>
+                <tr><td colspan="6" class="text-center text-muted py-4">No categories yet.</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,55 @@
+<div class="admin-stats">
+    <a class="admin-stat" href="/admin/products">
+        <span class="admin-stat__label">Products</span>
+        <span class="admin-stat__value"><%= productCount %></span>
+    </a>
+    <a class="admin-stat" href="/admin/categories">
+        <span class="admin-stat__label">Categories</span>
+        <span class="admin-stat__value"><%= categoryCount %></span>
+    </a>
+    <a class="admin-stat" href="/admin/orders">
+        <span class="admin-stat__label">Orders</span>
+        <span class="admin-stat__value"><%= orderCount %></span>
+    </a>
+    <div class="admin-stat">
+        <span class="admin-stat__label">Customers</span>
+        <span class="admin-stat__value"><%= userCount %></span>
+    </div>
+    <div class="admin-stat admin-stat--accent">
+        <span class="admin-stat__label">Revenue (not cancelled)</span>
+        <span class="admin-stat__value"><%= formatPrice(revenue) %></span>
+    </div>
+</div>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Latest orders</h2>
+        <a href="/admin/orders" class="btn btn-sm btn-outline-dark">All orders</a>
+    </div>
+    <% if (latestOrders.length === 0) { %>
+    <p class="text-muted mb-0">No orders yet.</p>
+    <% } else { %>
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+                <% latestOrders.forEach(function (o) { %>
+                <tr>
+                    <td><a href="/admin/orders/<%= o.id %>">#<%= o.id.slice(-6).toUpperCase() %></a></td>
+                    <td><%= o.user ? o.user.name : '(deleted user)' %></td>
+                    <td><%= o.createdAt.toLocaleDateString('en-GB') %></td>
+                    <td><%= formatPrice(o.total) %></td>
+                    <td><span class="status status--<%= o.status %>"><%= o.status %></span></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</section>
+
+<section class="admin-card">
+    <h2>REST API</h2>
+    <p class="mb-0">The same data is available as JSON under <code>/api</code> (JWT in the <code>x-auth-token</code> header).
+        Import <code>postman_collection.json</code> into Postman to try every route.</p>
+</section>
