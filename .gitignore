@@ -6,3 +6,9 @@ VIVA_GUIDE.md
 # OS / Editor files
 .DS_Store
 Thumbs.db
+
+# Python virtual environments and caches (recreate with pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+.env

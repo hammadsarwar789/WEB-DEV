@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 4 – Products from the API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!--
+    Lab 4 - Your First API Endpoint
+    Muhammad Hammad Sarwar - FA24-BCS-068
+    This page calls GET /api/products with fetch() and lists what comes back.
+-->
+
+<body>
+    <header>
+        <h1>Lab 4 – Products from <code>GET /api/products</code></h1>
+        <p>This list is not written in the HTML: it is loaded from the FastAPI server with <code>fetch()</code>.</p>
+    </header>
+
+    <main>
+        <p id="status" class="status" role="status" aria-live="polite">Loading products…</p>
+        <ul id="product-list" class="product-grid"></ul>
+    </main>
+
+    <footer>Muhammad Hammad Sarwar · FA24-BCS-068</footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+/* Lab 4 - Muhammad Hammad Sarwar - FA24-BCS-068 */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f5f7;
+    color: #222;
+    line-height: 1.5;
+}
+
+header {
+    background: #1f2937;
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+}
+
+header h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.35rem;
+}
+
+header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+code {
+    font-family: "DejaVu Sans Mono", Consolas, monospace;
+    font-size: 0.9em;
+}
+
+main {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.status {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.status.error {
+    color: #b91c1c;
+}
+
+.product-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.product-card h2 {
+    font-size: 1.05rem;
+    margin: 0.35rem 0;
+}
+
+.category {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+}
+
+.details {
+    margin: 0;
+    color: #4b5563;
+}
+
+footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.85rem;
+    padding: 1rem;
+}
