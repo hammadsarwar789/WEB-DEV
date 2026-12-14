@@ -1,4 +1,4 @@
-// Starts the app on a port: npm start / npm run dev, or a host like Render
+// Starts the app on a port: npm start / npm run dev, or any host with a normal Node server
 const { app, ready } = require('./app');
 const config = require('./utils/config');
 

@@ -7,7 +7,7 @@ Settings are read by [`utils/config.js`](../utils/config.js), which follows the 
 
 | Environment variable | Key | Purpose |
 |---|---|---|
-| `PORT` | `port` | HTTP port (Render sets this for you) |
+| `PORT` | `port` | HTTP port (hosts usually set this for you) |
 | `LAMA_MONGO_URI` | `mongoURI` | MongoDB connection string (MongoDB Atlas when hosted) |
 | `LAMA_JWT_SECRET` | `jwtSecret` | Signs REST API tokens |
 | `LAMA_SESSION_SECRET` | `sessionSecret` | Signs the session cookie |

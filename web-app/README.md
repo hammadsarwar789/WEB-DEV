@@ -168,8 +168,6 @@ Limits:
 - Vercel cannot keep uploaded files, so the admin product form asks for **photo links** instead of uploads there.
   Uploads still work locally and on hosts with a disk.
 
-The repository also keeps a [`render.yaml`](../render.yaml) for Render. Render asks for a card to verify the account, even for its free plan.
-
 ## Security notes
 
 - Passwords are bcrypt hashes. Login takes the same time for an unknown email and for a wrong password.

@@ -2,7 +2,7 @@
   "info": {
     "name": "LAMA Store API (FA24-BCS-068)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "REST API of the LAMA store web-app. Set baseUrl to http://localhost:5000 or to your Render URL. Run an admin login first; the token is saved for the admin requests."
+    "description": "REST API of the LAMA store web-app. Set baseUrl to http://localhost:5000 or to https://lama-store-seven.vercel.app. Run an admin login first; the token is saved for the admin requests."
   },
   "variable": [
     {

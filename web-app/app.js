@@ -43,7 +43,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 // Configuration
 const MONGO_URI = config.get('mongoURI');
 
-// Render, Vercel and most hosts put a proxy in front of the app; needed for secure cookies
+// Vercel and most hosts put a proxy in front of the app; needed for secure cookies
 app.set('trust proxy', 1);
 
 // Set up EJS and Layouts
