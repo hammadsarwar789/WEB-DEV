@@ -1,4 +1,4 @@
-// Sets a new password for an admin account (for when the admin password is forgotten).
+// Sets a new password for an admin account, or creates the admin if that email has no account yet.
 //   LAMA_MONGO_URI="mongodb+srv://..." node reset-admin.js
 // Asks for the email and the new password, stores the password as a bcrypt hash.
 const readline = require('readline');
@@ -24,12 +24,17 @@ async function main() {
   if (password.length < 8) throw new Error('The password must be at least 8 characters.');
 
   await mongoose.connect(uri);
+  const hash = await bcrypt.hash(password, await bcrypt.genSalt(10));
   const user = await User.findOne({ email });
-  if (!user) throw new Error(`No account with the email ${email}.`);
-  user.password = await bcrypt.hash(password, await bcrypt.genSalt(10));
-  user.role = 'admin';
-  await user.save();
-  console.log(`Password changed. Log in at /auth/login as ${email}.`);
+  if (user) {
+    user.password = hash;
+    user.role = 'admin';
+    await user.save();
+    console.log(`Password changed. Log in at /auth/login as ${email}.`);
+  } else {
+    await User.create({ name: 'Store Admin', email, password: hash, role: 'admin' });
+    console.log(`Admin account created. Log in at /auth/login as ${email}.`);
+  }
 }
 
 main()
