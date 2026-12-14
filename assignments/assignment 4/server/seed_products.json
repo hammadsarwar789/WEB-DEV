@@ -1,0 +1,227 @@
+[
+  {
+    "id": "prod-new-1",
+    "name": "TIPPED EDGE SWEATER",
+    "price": 9950,
+    "color": "Beige",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/tipped-edge-sweater-beige-1.jpg", "./assets/products/tipped-edge-sweater-beige-2.jpg", "./assets/products/tipped-edge-sweater-beige-3.jpg"],
+    "row": "new"
+  },
+  {
+    "id": "prod-new-2",
+    "name": "DAILY BOMBER",
+    "price": 12950,
+    "color": "Green",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/daily-bomber-green-1.jpg", "./assets/products/daily-bomber-green-2.jpg", "./assets/products/daily-bomber-green-3.jpg"],
+    "row": "new"
+  },
+  {
+    "id": "prod-new-3",
+    "name": "COMO PLEATED PANTS",
+    "price": 10950,
+    "color": "Brown",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/como-pleated-pants-brown-1.jpg", "./assets/products/como-pleated-pants-brown-2.jpg", "./assets/products/como-pleated-pants-brown-3.jpg"],
+    "row": "new"
+  },
+  {
+    "id": "prod-new-4",
+    "name": "EVERYDAY GILET",
+    "price": 11950,
+    "color": "Black",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/everyday-gilet-black-1.jpg", "./assets/products/everyday-gilet-black-2.jpg", "./assets/products/everyday-gilet-black-3.jpg"],
+    "row": "new"
+  },
+  {
+    "id": "prod-new-5",
+    "name": "SILKY TRENCH STYLE COAT",
+    "price": 14950,
+    "color": "Brown",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/silky-trench-style-coat-brown-1.jpg", "./assets/products/silky-trench-style-coat-brown-2.jpg", "./assets/products/silky-trench-style-coat-brown-3.jpg"],
+    "row": "new"
+  },
+  {
+    "id": "prod-shoes-1",
+    "name": "TANGO LONG STRAP HEELS",
+    "price": 8950,
+    "color": "Bronze",
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "images": ["./assets/products/tango-long-strap-heels-bronze-1.jpg", "./assets/products/tango-long-strap-heels-bronze-2.jpg", "./assets/products/tango-long-strap-heels-bronze-3.jpg"],
+    "row": "shoes"
+  },
+  {
+    "id": "prod-shoes-2",
+    "name": "SUEDE CHUKKA BOOTS",
+    "price": 11950,
+    "color": "Taupe",
+    "sizes": ["40", "41", "42", "43", "44", "45", "46"],
+    "images": ["./assets/products/suede-chukka-boots-taupe-1.jpg", "./assets/products/suede-chukka-boots-taupe-2.jpg", "./assets/products/suede-chukka-boots-taupe-3.jpg"],
+    "row": "shoes"
+  },
+  {
+    "id": "prod-shoes-3",
+    "name": "CLASSIC LEATHER HEELS",
+    "price": 10950,
+    "color": "Wine",
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "images": ["./assets/products/classic-leather-heels-wine-1.jpg", "./assets/products/classic-leather-heels-wine-2.jpg", "./assets/products/classic-leather-heels-wine-3.jpg"],
+    "row": "shoes"
+  },
+  {
+    "id": "prod-shoes-4",
+    "name": "RETRO LEATHER SNEAKERS",
+    "price": 12950,
+    "color": "Black",
+    "sizes": ["40", "41", "42", "43", "44", "45", "46"],
+    "images": ["./assets/products/retro-leather-sneakers-black-1.jpg", "./assets/products/retro-leather-sneakers-black-2.jpg", "./assets/products/retro-leather-sneakers-black-3.jpg"],
+    "row": "shoes"
+  },
+  {
+    "id": "prod-shoes-5",
+    "name": "JOELLE LEATHER PUMPS",
+    "price": 7450,
+    "color": "Camel",
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "images": ["./assets/products/joelle-leather-pumps-camel-1.jpg", "./assets/products/joelle-leather-pumps-camel-2.jpg", "./assets/products/joelle-leather-pumps-camel-3.jpg"],
+    "row": "shoes"
+  },
+  {
+    "id": "prod-jackets-1",
+    "name": "BOMBER JACKET",
+    "price": 13950,
+    "color": "Grey",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/bomber-jacket-grey-1.jpg", "./assets/products/bomber-jacket-grey-2.jpg", "./assets/products/bomber-jacket-grey-3.jpg"],
+    "row": "jackets"
+  },
+  {
+    "id": "prod-jackets-2",
+    "name": "WIND BREAKER",
+    "price": 13950,
+    "color": "Beige",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/wind-breaker-beige-1.jpg", "./assets/products/wind-breaker-beige-2.jpg", "./assets/products/wind-breaker-beige-3.jpg"],
+    "row": "jackets"
+  },
+  {
+    "id": "prod-jackets-3",
+    "name": "BASIC PUFFER GILET",
+    "price": 9950,
+    "color": "Khaki",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/basic-puffer-gilet-khaki-1.jpg", "./assets/products/basic-puffer-gilet-khaki-2.jpg", "./assets/products/basic-puffer-gilet-khaki-3.jpg"],
+    "row": "jackets"
+  },
+  {
+    "id": "prod-jackets-4",
+    "name": "DAILY BOMBER",
+    "price": 12950,
+    "color": "Green",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/daily-bomber-green-1.jpg", "./assets/products/daily-bomber-green-2.jpg", "./assets/products/daily-bomber-green-3.jpg"],
+    "row": "jackets"
+  },
+  {
+    "id": "prod-jackets-5",
+    "name": "EVERYDAY GILET",
+    "price": 11950,
+    "color": "Black",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "images": ["./assets/products/everyday-gilet-black-1.jpg", "./assets/products/everyday-gilet-black-2.jpg", "./assets/products/everyday-gilet-black-3.jpg"],
+    "row": "jackets"
+  },
+  {
+    "id": "prod-sweaters-1",
+    "name": "TAPESTRY JUMPER",
+    "price": 11950,
+    "color": "Navy Camel",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/tapestry-jumper-navy-camel-1.jpg", "./assets/products/tapestry-jumper-navy-camel-2.jpg", "./assets/products/tapestry-jumper-navy-camel-3.jpg"],
+    "row": "sweaters"
+  },
+  {
+    "id": "prod-sweaters-2",
+    "name": "SHORT KNIT POLO",
+    "price": 8450,
+    "color": "Brown",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/short-knit-polo-brown-1.jpg", "./assets/products/short-knit-polo-brown-2.jpg", "./assets/products/short-knit-polo-brown-3.jpg"],
+    "row": "sweaters"
+  },
+  {
+    "id": "prod-sweaters-3",
+    "name": "SHORT KNIT POLO",
+    "price": 8450,
+    "color": "Light Blue",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/short-knit-polo-light-blue-1.jpg", "./assets/products/short-knit-polo-light-blue-2.jpg", "./assets/products/short-knit-polo-light-blue-3.jpg"],
+    "row": "sweaters"
+  },
+  {
+    "id": "prod-sweaters-4",
+    "name": "RIBBED BODYCON SWEATER",
+    "price": 6450,
+    "color": "Red",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/ribbed-bodycon-sweater-red-1.jpg", "./assets/products/ribbed-bodycon-sweater-red-2.jpg"],
+    "row": "sweaters"
+  },
+  {
+    "id": "prod-sweaters-5",
+    "name": "RIBBED BODYCON SWEATER",
+    "price": 6450,
+    "color": "Dark Brown",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "images": ["./assets/products/ribbed-bodycon-sweater-dark-brown-1.jpg", "./assets/products/ribbed-bodycon-sweater-dark-brown-2.jpg", "./assets/products/ribbed-bodycon-sweater-dark-brown-3.jpg"],
+    "row": "sweaters"
+  },
+  {
+    "id": "prod-bags-1",
+    "name": "CONCERT CROSSBODY BAG",
+    "price": 11950,
+    "color": "Coffee",
+    "sizes": ["UNIVERSAL"],
+    "images": ["./assets/products/concert-crossbody-bag-coffee-1.jpg", "./assets/products/concert-crossbody-bag-coffee-2.jpg", "./assets/products/concert-crossbody-bag-coffee-3.jpg"],
+    "row": "bags"
+  },
+  {
+    "id": "prod-bags-2",
+    "name": "SUEDE LEATHER TOTE",
+    "price": 22950,
+    "color": "Brown",
+    "sizes": ["UNIVERSAL"],
+    "images": ["./assets/products/suede-leather-tote-brown-1.jpg", "./assets/products/suede-leather-tote-brown-2.jpg", "./assets/products/suede-leather-tote-brown-3.jpg"],
+    "row": "bags"
+  },
+  {
+    "id": "prod-bags-3",
+    "name": "LEATHER TRAVEL KIT",
+    "price": 7450,
+    "color": "Dark Brown",
+    "sizes": ["UNI"],
+    "images": ["./assets/products/leather-travel-kit-dark-brown-1.jpg", "./assets/products/leather-travel-kit-dark-brown-2.jpg", "./assets/products/leather-travel-kit-dark-brown-3.jpg"],
+    "row": "bags"
+  },
+  {
+    "id": "prod-bags-4",
+    "name": "LEATHER TRAVEL KIT",
+    "price": 8950,
+    "color": "Black",
+    "sizes": ["UNIVERSAL"],
+    "images": ["./assets/products/leather-travel-kit-black-1.jpg", "./assets/products/leather-travel-kit-black-2.jpg", "./assets/products/leather-travel-kit-black-3.jpg"],
+    "row": "bags"
+  },
+  {
+    "id": "prod-bags-5",
+    "name": "BRUNCH SHOULDER BAG",
+    "price": 11950,
+    "color": "Black",
+    "sizes": ["UNIVERSAL"],
+    "images": ["./assets/products/brunch-shoulder-bag-black-1.jpg", "./assets/products/brunch-shoulder-bag-black-2.jpg", "./assets/products/brunch-shoulder-bag-black-3.jpg"],
+    "row": "bags"
+  }
+]
