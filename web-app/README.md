@@ -163,6 +163,12 @@ Import `postman_collection.json` into Postman and set `baseUrl`. The login reque
    - Optional: `LAMA_JWT_SECRET` and `LAMA_SESSION_SECRET`. If they are missing, private keys are derived from the connection string.
 4. Click **Deploy**. The first request fills the empty database with the catalogue. Every `git push` redeploys.
 
+**Forgot the admin password?** Run this on your computer; it asks for the email and a new password:
+
+```bash
+LAMA_MONGO_URI="mongodb+srv://USER:PASSWORD@cluster.xxxxx.mongodb.net/lama-store?retryWrites=true&w=majority" node reset-admin.js
+```
+
 Limits:
 - The first request after a quiet period takes a few seconds.
 - Vercel cannot keep uploaded files, so the admin product form asks for **photo links** instead of uploads there.
