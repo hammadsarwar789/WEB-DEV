@@ -1,6 +1,6 @@
 # config/
 
-Settings are read with the [`config`](https://www.npmjs.com/package/config) package.
+Settings are read by [`utils/config.js`](../utils/config.js), which follows the rules of the [`config`](https://www.npmjs.com/package/config) package (default.json → <NODE_ENV>.json → local.json → environment variables) without depending on it.
 
 - `default.json` – safe defaults for running on your own computer (committed).
 - `custom-environment-variables.json` – which environment variable overrides which key.

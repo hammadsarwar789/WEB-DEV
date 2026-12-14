@@ -3,7 +3,7 @@
 // a secret is derived from the MongoDB connection string (which is itself secret), so the app
 // still has stable, private keys on hosts without a "generate secret" button (e.g. Vercel).
 const crypto = require('crypto');
-const config = require('config');
+const config = require('./config');
 
 const isProduction = process.env.NODE_ENV === 'production';
 const cache = {};

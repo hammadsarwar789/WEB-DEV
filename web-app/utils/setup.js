@@ -1,7 +1,7 @@
 // Runs once when the server starts. Hosting on Render's free plan gives no shell,
 // so the live database is filled here instead of by running seed.js by hand.
 const bcrypt = require('bcryptjs');
-const config = require('config');
+const config = require('./config');
 const Category = require('../models/Category');
 const User = require('../models/User');
 const { insertCatalogue } = require('./catalogue');

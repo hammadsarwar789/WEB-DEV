@@ -1,13 +1,11 @@
 // The Express app: settings, middleware order and routes. server.js starts it on a port;
 // api/index.js runs the same app as a Vercel serverless function.
 const path = require('path');
-// Read config/ next to this file, whatever folder the server is started from
-process.env.NODE_CONFIG_DIR = process.env.NODE_CONFIG_DIR || path.join(__dirname, 'config');
 
 const express = require('express');
 const mongoose = require('mongoose');
 const expressLayouts = require('express-ejs-layouts');
-const config = require('config');
+const config = require('./utils/config');
 const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 const cookieParser = require('cookie-parser');

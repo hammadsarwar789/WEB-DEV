@@ -1,10 +1,8 @@
 // Resets the database to the LAMA sample data: 5 categories, 23 products and two accounts.
 //   node seed.js
-const path = require('path');
-process.env.NODE_CONFIG_DIR = process.env.NODE_CONFIG_DIR || path.join(__dirname, 'config');
 
 const mongoose = require('mongoose');
-const config = require('config');
+const config = require('./utils/config');
 const bcrypt = require('bcryptjs');
 const Category = require('./models/Category');
 const Product = require('./models/Product');
