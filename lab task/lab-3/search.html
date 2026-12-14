@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 3 – Drill 2: Live Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Drill 2 – Live Product Search</h1>
+        <nav aria-label="Drills">
+            <a href="index.html">All drills</a>
+            <a href="stepper.html">1. Quantity stepper</a>
+            <a href="search.html" aria-current="page">2. Live search</a>
+            <a href="email.html">3. Email check</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="search-title">
+            <h2 id="search-title">Search products</h2>
+
+            <label for="search">Product name</label>
+            <input type="search" id="search" placeholder="Type to filter, e.g. watch" autocomplete="off">
+            <p class="hint" id="result-count" aria-live="polite"></p>
+
+            <ul class="product-list" id="product-list"></ul>
+            <p class="empty" id="no-results" hidden>No products match your search.</p>
+        </section>
+    </main>
+
+    <footer>Muhammad Hammad Sarwar · FA24-BCS-068</footer>
+
+    <script src="search.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 3 – Drill 3: Live Email Check</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Drill 3 – Live Email Check</h1>
+        <nav aria-label="Drills">
+            <a href="index.html">All drills</a>
+            <a href="stepper.html">1. Quantity stepper</a>
+            <a href="search.html">2. Live search</a>
+            <a href="email.html" aria-current="page">3. Email check</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="email-title">
+            <h2 id="email-title">Join our newsletter</h2>
+
+            <label for="email">Email address</label>
+            <div class="field">
+                <input type="email" id="email" placeholder="you@example.com" autocomplete="email"
+                    aria-describedby="email-message">
+                <span class="status-icon" id="status-icon" aria-hidden="true"></span>
+            </div>
+            <p class="message" id="email-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>Muhammad Hammad Sarwar · FA24-BCS-068</footer>
+
+    <script src="email.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+/* Lab 3 - shared styles for the three drill pages
+   Muhammad Hammad Sarwar - FA24-BCS-068 */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f5f7;
+    color: #222;
+    line-height: 1.5;
+}
+
+header {
+    background: #1f2937;
+    color: #fff;
+    padding: 1rem 1.5rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+header nav {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+    color: #fff;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 640px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+}
+
+.hint {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.85rem;
+    padding: 1rem;
+}
+
+/* ---------- Index page ---------- */
+.drill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.drill-list a {
+    display: block;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.drill-list a:hover {
+    border-color: #2563eb;
+}
+
+.drill-list strong {
+    display: block;
+    color: #2563eb;
+}
+
+/* ---------- Drill 1: quantity stepper ---------- */
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.stepper button {
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    background: #f3f4f6;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+    background: #e5e7eb;
+}
+
+.stepper button:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.stepper output {
+    min-width: 4rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ---------- Drill 2: live search ---------- */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+input[type="search"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+input[type="search"]:focus {
+    border-color: #2563eb;
+}
+
+.product-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+.product-list li {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-list li:last-child {
+    border-bottom: none;
+}
+
+.product-list mark {
+    background: #fde68a;
+    padding: 0;
+}
+
+.empty {
+    color: #b91c1c;
+    margin-top: 1rem;
+}
+
+/* ---------- Drill 3: email validation ---------- */
+.field {
+    position: relative;
+}
+
+input[type="email"] {
+    padding-right: 2.5rem;
+}
+
+input.valid {
+    border-color: #16a34a;
+}
+
+input.invalid {
+    border-color: #dc2626;
+}
+
+.status-icon {
+    position: absolute;
+    right: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.message {
+    margin: 0.5rem 0 0;
+    min-height: 1.5em;
+    font-size: 0.95rem;
+}
+
+.message.ok {
+    color: #16a34a;
+}
+
+.message.error {
+    color: #dc2626;
+}
