@@ -2,6 +2,8 @@
 
 **Muhammad Hammad Sarwar · FA24-BCS-068**
 
+**Live site:** <https://lama-store-seven.vercel.app> · **API example:** <https://lama-store-seven.vercel.app/api/products>
+
 My midterm site (the LAMA Retail replica in [`../midterm`](../midterm)) rebuilt on the course's MERN
 `web-app` structure ([mua22/mern-fullstack-ecommerce-boilerplate](https://github.com/mua22/mern-fullstack-ecommerce-boilerplate/tree/main/web-app)):
 
@@ -18,6 +20,46 @@ Products, categories, the cart, accounts and orders now come from the server ins
 | Shop page | Product page |
 |---|---|
 | ![Shop](docs/screenshots/shop.png) | ![Product](docs/screenshots/product.png) |
+
+| Checkout (server-side validation) | My account |
+|---|---|
+| ![Checkout](docs/screenshots/checkout.png) | ![My account](docs/screenshots/account.png) |
+
+| Admin dashboard | Admin products |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Admin products](docs/screenshots/admin-products.png) |
+
+## Features and where they are
+
+| Feature | Code |
+|---|---|
+| Home page rows, shop search, sort, 12 products per page | `routes/index.js`, `routes/shop/index.js` |
+| Cookie cart with a limit of 2 per product | `routes/shop/cart.js`, `utils/shop.js` |
+| Checkout with regex validation; order saved in MongoDB | `routes/shop/checkout.js`, `models/Order.js` |
+| Customer sees only their own orders | `routes/shop/account.js` |
+| Register, log in, log out | `routes/auth/index.js`, `models/User.js` |
+| Admin dashboard with totals and revenue | `routes/admin/index.js` |
+| Create, read, update and delete products and categories | `routes/admin/products.js`, `routes/admin/categories.js` |
+| Admin changes an order's status | `routes/admin/orders.js` |
+| REST API with JWT | `routes/api/`, `middlewares/apiAuth.js`, `middlewares/userAuth.js` |
+| Deployment as a serverless function | `api/index.js`, `vercel.json` |
+
+## Course topics used
+
+| Topic | Where |
+|---|---|
+| DOM, events, ES6 class, `localStorage` | `public/js/` |
+| Regular expressions and JSON | `utils/shop.js` (`PATTERNS`, `readCart`, `writeCart`) |
+| Promises, `async` / `await`, `Promise.all` | every route; `routes/admin/index.js` |
+| Routing, `params`, `query`, `body` | `routes/` |
+| Status codes | `routes/api/`, 404 and error handlers in `app.js` |
+| Cookies and sessions | `app.js`, `utils/shop.js`, `routes/auth/index.js` |
+| Middleware: built-in, third-party and custom | `app.js`, `middlewares/` |
+| MongoDB and Mongoose: schemas, references, `populate`, hooks, aggregation | `models/`, `routes/admin/` |
+| Templates: layouts, partials, escaped output | `views/` |
+| REST, JWT, bcrypt, roles | `routes/api/`, `utils/token.js`, `middlewares/` |
+| Web security | [Security notes](#security-notes) |
+| Deployment and environment variables | `vercel.json`, `config/` |
 
 ## What changed from the midterm
 
@@ -131,13 +173,34 @@ Base URL `/api`. Protected routes need the header `x-auth-token: <TOKEN>`.
 Status codes:
 
 - **200 / 201**: success.
-- **400**: invalid input.
-- **401**: no token, or the token is invalid.
+- **400**: invalid input (also a wrong password on `/api/auth`).
+- **401**: no token, an invalid or expired token, or a wrong password on `/api/shop/login`.
 - **403**: you are logged in but not an admin.
 - **404**: not found.
 - **409**: duplicate, or the category is still in use.
 
 Import `postman_collection.json` into Postman and set `baseUrl`. The login requests save their token for the requests after them.
+
+## Checks
+
+There is no automated test suite. On 17 December 2026 I ran these requests against a freshly seeded local database,
+and all of them gave the expected result:
+
+| Check | Result |
+|---|---|
+| Home, shop search and sort, category and product pages | 200 |
+| Unknown page | 404 |
+| `/admin` and `/checkout` when logged out | Redirect to login |
+| `/admin` as a customer | Redirect, access denied |
+| Add 5 of one product to the cart | Cart holds 2 (the limit) |
+| Checkout with a wrong phone number | 400, the form is shown again |
+| Checkout with an extra `price=1&total=1` in the form | Ignored; order saved with the database price |
+| Website login with a wrong password | 401 |
+| All admin pages as admin | 200 |
+| Admin changes an order to shipped | The customer sees "shipped" in My account |
+| `/api/orders` with no token / customer token / admin token | 401 / 403 / 200 |
+| API: create, duplicate, update, delete, read deleted product | 201 / 409 / 200 / 200 / 404 |
+| API: delete a category that still has products | 409 |
 
 ## Put it online for free (Vercel + MongoDB Atlas, no card needed)
 
@@ -184,3 +247,11 @@ Limits:
 - After login you are only sent to a page on this site (`?next=` cannot point to another site).
 - Uploads must be images of at most 5 MB. A product's old photos are deleted when it is edited or deleted.
 - In production the JWT and session secrets come from `LAMA_JWT_SECRET` and `LAMA_SESSION_SECRET`, or are derived from the secret database connection string. The app never uses the example values from `config/default.json` in production.
+
+## Known limits and next steps
+
+- The pages are rendered with EJS; there is no React front end. The REST API could serve one.
+- Cash on delivery only: no online payment and no stock count.
+- No limit on login attempts, no `helmet` security headers and no CSRF token (the app relies on `SameSite=Lax` cookies and POST).
+- The newsletter form and the currency selector work only in the browser: the email is not saved and prices do not change.
+- Many links in the WOMAN / MAN style top menu are placeholders from the midterm. "Shop by Category" uses real data.
