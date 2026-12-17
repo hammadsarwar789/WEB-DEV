@@ -52,3 +52,39 @@ JWT_SECRET="any-long-random-string" .venv/bin/uvicorn main:app --reload --port 8
 | Order placed through the API | My account: orders from `GET /api/orders` |
 |:---:|:---:|
 | <img src="screenshots/a4-5-checkout-order-placed.png" width="380" alt="Order confirmation"> | <img src="screenshots/a4-6-my-orders.png" width="380" alt="My account page with two orders"> |
+
+## Course topics used
+
+| Topic | Where |
+|---|---|
+| Routing, path parameters, request body | `server/products.py`, `server/orders.py` |
+| Status codes | All routes; table in [`server/README.md`](server/README.md) |
+| Middleware | `request_logger` in `server/main.py` |
+| Database connection and queries | `server/database.py`, `server/products.py` |
+| Password hashing and JWT | `server/auth.py` |
+| Input validation | `server/schemas.py` |
+| Calling an API with `fetch` and a token | `frontend/js/auth.js`, `data.js`, `checkout.js` |
+
+## Checks
+
+Run again on 17 December 2026 with a new, empty database; all gave the expected result:
+
+| Request | Result |
+|---|---|
+| `GET /api/products` | 200, 25 products |
+| `GET /api/products/prod-new-1` / an unknown id | 200 / 404 |
+| Register with a weak password / valid details / the same email again | 400 / 201 / 409 |
+| Log in with a wrong password | 401 |
+| `POST /api/orders` with no token / with a token | 401 / 201 |
+| `POST /api/orders` with an empty cart / with an extra `price` field | 400 / 400 |
+| `GET /api/orders` and `GET /api/auth/me` with a token | 200 |
+| User record in MongoDB | Contains a bcrypt hash, not the password |
+| In the browser: register, add to cart, check out, open My account | Order placed and listed; no console messages |
+
+## Known limits
+
+- No real emails are sent, although the confirmation page mentions updates.
+- The token is kept in `localStorage`, which JavaScript can read. The semester project uses an `httpOnly` session cookie for its pages.
+- There is no admin panel and no limit on login attempts.
+
+**Next step:** the [semester project](../../web-app) rebuilds this store with Express, EJS and Mongoose, and adds an admin panel and a live site.

@@ -77,3 +77,34 @@ If the products cannot be loaded, the page shows a message instead of an empty g
 | Checkout blocked by validation | Order placed |
 |:---:|:---:|
 | <img src="screenshots/a3-5-checkout-errors.png" width="380" alt="Checkout with invalid fields highlighted"> | <img src="screenshots/a3-6-checkout-success.png" width="380" alt="Order confirmation"> |
+
+---
+
+## Course topics used
+
+| Topic | Where |
+|---|---|
+| Array methods `map`, `filter`, `reduce` | `js/cart-page.js`, `js/cart.js` |
+| DOM and events | `js/product-page.js`, `js/quick-add.js`, `js/cart.js` |
+| Regular expressions | `js/checkout.js` |
+| JSON, Fetch API, promises | `products.json`, `js/data.js` |
+| `localStorage` | `js/cart.js` |
+
+## Checks
+
+Run again in a browser on 17 December 2026; all gave the expected result, with no console messages:
+
+| Check | Result |
+|---|---|
+| Choose size M and quantity 2, then Add to Cart | Header count shows 2 |
+| Open `cart.html` | 2 items, Rs.19,900.00 |
+| Press **+** on the cart page | 3 items, total Rs.29,850.00 |
+| Place order with a bad email and phone and the other fields empty | Blocked: 5 messages and an error summary |
+| Place order with valid details | Confirmation shown, header count 0, cart empty |
+
+## Known limits
+
+- The order is only shown on the page. Nothing is saved or emailed: saving orders comes in [Assignment 4](../assignment%204).
+- Prices are in the browser, so a user could change them. From Assignment 4 on, the server looks them up.
+
+**Next step:** [Assignment 4](../assignment%204) replaces `products.json` with an API and a database.
