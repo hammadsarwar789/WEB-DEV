@@ -39,7 +39,7 @@ async function loadProducts() {
         statusEl.textContent = `${products.length} products loaded from ${API_URL} (HTTP ${response.status}).`;
     } catch (err) {
         console.error("Could not load products:", err);
-        statusEl.textContent = "Could not load products. Is the server running? (uvicorn main:app --port 8000)";
+        statusEl.textContent = "Could not load products. Is the server running? (npm start)";
         statusEl.classList.add("error");
     }
 }
