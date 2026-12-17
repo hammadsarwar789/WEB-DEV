@@ -160,7 +160,7 @@
         }
     ];
 
-    // 2. Product data (Assignment 4): loaded from the backend REST API (FastAPI + MongoDB)
+    // 2. Product data (Assignment 4): loaded from the backend REST API (Express + MongoDB)
     //    instead of the products.json file used in Assignment 3.
     const API_PRODUCTS = "/api/products";
     let productsPromise = null;

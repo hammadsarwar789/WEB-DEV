@@ -4,7 +4,7 @@
 
 **Reference site:** same reference site as Assignment 2 – Lama Retail Pakistan, <https://pk.lamaretail.com/>.
 
-Assignment 3's `products.json` is replaced by a real backend: a **FastAPI** server with a **MongoDB**
+Assignment 3's `products.json` is replaced by a real backend: an **Express** (Node.js) server with a **MongoDB**
 database, user accounts with hashed passwords, token-based login, and orders that only a logged-in user can
 place. The frontend now calls this API with `fetch()`.
 
@@ -24,30 +24,33 @@ place. The frontend now calls this API with `fetch()`.
 ```bash
 # MongoDB must be running on localhost:27017
 cd "assignments/assignment 4/server"
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-JWT_SECRET="any-long-random-string" .venv/bin/uvicorn main:app --reload --port 8000
-# shop: http://localhost:8000/      API docs: http://localhost:8000/docs
+npm install
+JWT_SECRET="any-long-random-string" npm start
+# shop: http://localhost:8000/      API: http://localhost:8000/api/products
 ```
+
+> The first version of this server was written in Python (FastAPI). On 17 December 2026 it was rewritten in
+> JavaScript (Express) with the same routes, so the frontend did not have to change. The old version is in the git history.
 
 ## What was built
 
 | Requirement | Where |
 |---|---|
-| `GET /api/products` – all products from the database | `server/products.py` (MongoDB `products` collection, seeded from `seed_products.json`) |
-| `GET /api/products/:id` – one product | `server/products.py` (404 if the id does not exist) |
-| `POST /api/auth/register`, `POST /api/auth/login` – real accounts, hashed passwords | `server/auth.py` (bcrypt hashes; 201 / 409 / 401) |
-| Token-based auth protecting a route | `server/auth.py` `get_current_user` (JWT Bearer token); used by `POST /api/orders`, `GET /api/orders`, `GET /api/auth/me` |
-| `POST /api/orders` – the cart becomes an order tied to the logged-in user | `server/orders.py` (prices looked up in the database; `userId` saved on the order) |
+| `GET /api/products` – all products from the database | `server/routes/products.js` (MongoDB `products` collection, seeded from `seed_products.json`) |
+| `GET /api/products/:id` – one product | `server/routes/products.js` (404 if the id does not exist) |
+| `POST /api/auth/register`, `POST /api/auth/login` – real accounts, hashed passwords | `server/routes/auth.js` (bcrypt hashes; 201 / 409 / 401) |
+| Token-based auth protecting a route | `server/middlewares/auth.js` (JWT Bearer token); used by `POST /api/orders`, `GET /api/orders`, `GET /api/auth/me` |
+| `POST /api/orders` – the cart becomes an order tied to the logged-in user | `server/routes/orders.js` (prices looked up in the database; `userId` saved on the order) |
 | Correct status codes | 200, 201, 400, 401, 404, 409 – see the table in `server/README.md` |
-| At least one custom middleware | `request_logger` in `server/main.py` (logs method, path, status, time; adds `X-Response-Time-ms`) and the auth check |
+| At least one custom middleware | `server/middlewares/logger.js` (logs method, path, status, time) and `server/middlewares/auth.js` (the auth check) |
 | Frontend calls the real API | `frontend/js/data.js` (`GET /api/products`, `GET /api/products/:id`), `frontend/js/checkout.js` (`POST /api/orders`) |
 | Login / register pages | `frontend/login.html` (also "My account" with the order history), `frontend/register.html`, `frontend/js/account.js`, `frontend/js/auth.js` |
 
 ## Screenshots
 
-| Successful API call: `POST /api/orders` → 201 (Swagger UI at `/docs`) | Checkout needs a login |
+| Successful API call: `POST /api/orders` → 201 (browser Network tab) | Checkout needs a login |
 |:---:|:---:|
-| <img src="screenshots/a4-7-swagger-post-orders-201.png" width="380" alt="Swagger UI showing POST /api/orders returning 201"> | <img src="screenshots/a4-4-checkout-login-required.png" width="380" alt="Checkout asking the user to log in"> |
+| <img src="screenshots/a4-7-network-post-orders-201.png" width="380" alt="Chrome Network tab showing POST /api/orders returning 201"> | <img src="screenshots/a4-4-checkout-login-required.png" width="380" alt="Checkout asking the user to log in"> |
 
 | Order placed through the API | My account: orders from `GET /api/orders` |
 |:---:|:---:|
@@ -57,26 +60,26 @@ JWT_SECRET="any-long-random-string" .venv/bin/uvicorn main:app --reload --port 8
 
 | Topic | Where |
 |---|---|
-| Routing, path parameters, request body | `server/products.py`, `server/orders.py` |
+| Routing, path parameters, request body | `server/routes/` |
 | Status codes | All routes; table in [`server/README.md`](server/README.md) |
-| Middleware | `request_logger` in `server/main.py` |
-| Database connection and queries | `server/database.py`, `server/products.py` |
-| Password hashing and JWT | `server/auth.py` |
-| Input validation | `server/schemas.py` |
+| Middleware | `server/middlewares/logger.js`, `server/middlewares/auth.js` |
+| Database connection, schemas and queries | `server/utils/db.js`, `server/models/`, `server/routes/` |
+| Password hashing and JWT | `server/routes/auth.js`, `server/utils/token.js` |
+| Input validation with regular expressions | `server/utils/validate.js` |
 | Calling an API with `fetch` and a token | `frontend/js/auth.js`, `data.js`, `checkout.js` |
 
 ## Checks
 
-Run again on 17 December 2026 with a new, empty database; all gave the expected result:
+Run on 17 December 2026 against the Express server with a new, empty database; all gave the expected result:
 
 | Request | Result |
 |---|---|
 | `GET /api/products` | 200, 25 products |
 | `GET /api/products/prod-new-1` / an unknown id | 200 / 404 |
 | Register with a weak password / valid details / the same email again | 400 / 201 / 409 |
-| Log in with a wrong password | 401 |
+| Log in with a wrong password / with `{"$ne": null}` instead of text | 401 / 400 |
 | `POST /api/orders` with no token / with a token | 401 / 201 |
-| `POST /api/orders` with an empty cart / with an extra `price` field | 400 / 400 |
+| `POST /api/orders` with an empty cart / with an extra `price` field / with quantity 11 | 400 / 400 / 400 |
 | `GET /api/orders` and `GET /api/auth/me` with a token | 200 |
 | User record in MongoDB | Contains a bcrypt hash, not the password |
 | In the browser: register, add to cart, check out, open My account | Order placed and listed; no console messages |
@@ -87,4 +90,4 @@ Run again on 17 December 2026 with a new, empty database; all gave the expected 
 - The token is kept in `localStorage`, which JavaScript can read. The semester project uses an `httpOnly` session cookie for its pages.
 - There is no admin panel and no limit on login attempts.
 
-**Next step:** the [semester project](../../web-app) rebuilds this store with Express, EJS and Mongoose, and adds an admin panel and a live site.
+**Next step:** the [semester project](../../web-app) rebuilds this store with pages rendered on the server (EJS) and adds an admin panel and a live site.
