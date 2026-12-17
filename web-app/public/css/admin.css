@@ -177,7 +177,7 @@
 /* Dashboard numbers */
 .admin-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 1rem;
     margin-bottom: 1.5rem;
 }
@@ -205,7 +205,8 @@ a.admin-stat:hover {
 }
 
 .admin-stat__value {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+    white-space: nowrap;
     font-weight: 600;
 }
 

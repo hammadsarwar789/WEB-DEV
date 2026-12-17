@@ -205,3 +205,15 @@ a.product-image-box {
 .order-status--shipped   { color: #0b5cad !important; }
 .order-status--delivered { color: var(--color-success) !important; }
 .order-status--cancelled { color: var(--color-sale) !important; }
+
+/* Checkout: each field here is a wrapped label + input + message, so a fieldset is one column
+   (the midterm grid put the label and the input in two columns), and messages span the whole form */
+.checkout-form .checkout-fieldset {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.checkout-form > .alert,
+.checkout-form > .order-summary__note {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
