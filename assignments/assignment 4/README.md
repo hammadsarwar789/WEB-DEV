@@ -1,21 +1,31 @@
-# LAMA Retail Replica – Assignment 4: A Real Backend (API, Database, Login)
+# LAMA Retail – Assignment 4: A Real Backend (API, Database, Login)
 
 **Student:** Muhammad Hammad Sarwar – FA24-BCS-068
 
 **Reference site:** same reference site as Assignment 2 – Lama Retail Pakistan, <https://pk.lamaretail.com/>.
 
-Assignment 3's `products.json` is replaced by a real backend: an **Express** (Node.js) server with a **MongoDB**
-database, user accounts with hashed passwords, token-based login, and orders that only a logged-in user can
-place. The frontend now calls this API with `fetch()`.
+A store with a real backend: an **Express** (Node.js) server, a **MongoDB** database, user accounts with hashed
+passwords, a REST API with token login, orders that only a logged-in user can place, and an admin panel.
 
 > **Note:** Educational replica – brand assets belong to Lama Retail.
+
+## Versions
+
+| Version | What it was |
+|---|---|
+| 1 | Python (FastAPI) API + the Assignment 3 pages calling it with `fetch()` |
+| 2 – commit [`1d3a1eb`](https://github.com/hammadsarwar789/WEB-DEV/tree/1d3a1eb/assignments/assignment%204) | The same API rewritten in JavaScript (Express), same pages |
+| 3 – this folder, 17 December 2026 | My [semester project](../../web-app) copied here: the pages are made on the server with **EJS**, with an admin panel. I added the API addresses this assignment asks for |
+
+**Difference from the brief:** the pages here are rendered on the server with EJS, so they do not load their data with
+`fetch()`. The REST API is complete and can be used from the browser console or Postman. Version 2 has the `fetch()` pages.
 
 ## Folders
 
 | Folder | What it is |
 |---|---|
-| [`server/`](server/) | The backend. **How to run it and which database it expects: [`server/README.md`](server/README.md)** |
-| [`frontend/`](frontend/) | The Assignment 3 site, updated to use the API, plus `login.html` and `register.html` |
+| [`server/`](server/) | The whole app. **How to run it and which database it expects: [`server/README.md`](server/README.md)** |
+| `server/views/`, `server/public/` | The pages (EJS templates), CSS and browser JavaScript |
 | `screenshots/` | Screenshots used in the PDF |
 | `FA24-BCS-068_Assignment4_Completion.pdf` | Completion PDF |
 
@@ -25,69 +35,46 @@ place. The frontend now calls this API with `fetch()`.
 # MongoDB must be running on localhost:27017
 cd "assignments/assignment 4/server"
 npm install
-JWT_SECRET="any-long-random-string" npm start
-# shop: http://localhost:8000/      API: http://localhost:8000/api/products
+node seed.js     # first time only: products + demo accounts (wipes this app's local database)
+npm start        # http://localhost:8000/      API: http://localhost:8000/api/products
 ```
-
-> The first version of this server was written in Python (FastAPI). On 17 December 2026 it was rewritten in
-> JavaScript (Express) with the same routes, so the frontend did not have to change. The old version is in the git history.
 
 ## What was built
 
 | Requirement | Where |
 |---|---|
-| `GET /api/products` – all products from the database | `server/routes/products.js` (MongoDB `products` collection, seeded from `seed_products.json`) |
-| `GET /api/products/:id` – one product | `server/routes/products.js` (404 if the id does not exist) |
-| `POST /api/auth/register`, `POST /api/auth/login` – real accounts, hashed passwords | `server/routes/auth.js` (bcrypt hashes; 201 / 409 / 401) |
-| Token-based auth protecting a route | `server/middlewares/auth.js` (JWT Bearer token); used by `POST /api/orders`, `GET /api/orders`, `GET /api/auth/me` |
-| `POST /api/orders` – the cart becomes an order tied to the logged-in user | `server/routes/orders.js` (prices looked up in the database; `userId` saved on the order) |
-| Correct status codes | 200, 201, 400, 401, 404, 409 – see the table in `server/README.md` |
-| At least one custom middleware | `server/middlewares/logger.js` (logs method, path, status, time) and `server/middlewares/auth.js` (the auth check) |
-| Frontend calls the real API | `frontend/js/data.js` (`GET /api/products`, `GET /api/products/:id`), `frontend/js/checkout.js` (`POST /api/orders`) |
-| Login / register pages | `frontend/login.html` (also "My account" with the order history), `frontend/register.html`, `frontend/js/account.js`, `frontend/js/auth.js` |
+| `GET /api/products`, `GET /api/products/:id` | `server/routes/api/products.js` (404 if the id does not exist) |
+| `POST /api/auth/register`, `POST /api/auth/login` – hashed passwords | `server/routes/api/shop.js`, mounted in `server/app.js` (bcrypt; 201 / 400 / 409 / 401) |
+| Token-based auth protecting a route | `server/middlewares/userAuth.js` (JWT in the `x-auth-token` header) |
+| `POST /api/orders` – an order tied to the logged-in user | `server/routes/api/shop.js` (prices come from the database; the user is saved on the order) |
+| Correct status codes | 200, 201, 400, 401, 403, 404, 409 |
+| Custom middleware | `server/middlewares/logger.js` (request logger), `auth.js`, `userAuth.js`, `apiAuth.js` (login checks), `global.js` |
+| Login / register pages | `server/views/auth/login.ejs`, `server/views/auth/register.ejs`, `server/routes/auth/index.js` |
+| Cart, checkout and "My account" pages | `server/routes/shop/`, `server/views/shop/` |
+| Extra: admin panel | `server/routes/admin/`, `server/views/admin/` |
 
 ## Screenshots
 
-| Successful API call: `POST /api/orders` → 201 (browser Network tab) | Checkout needs a login |
+| Successful API call: `POST /api/orders` → 201 (browser Network tab) | Admin dashboard |
 |:---:|:---:|
-| <img src="screenshots/a4-7-network-post-orders-201.png" width="380" alt="Chrome Network tab showing POST /api/orders returning 201"> | <img src="screenshots/a4-4-checkout-login-required.png" width="380" alt="Checkout asking the user to log in"> |
+| <img src="screenshots/a4-7-network-post-orders-201.png" width="380" alt="Chrome Network tab showing POST /api/orders returning 201"> | <img src="screenshots/a4-8-admin-dashboard.png" width="380" alt="Admin dashboard"> |
 
-| Order placed through the API | My account: orders from `GET /api/orders` |
+| Checkout with a wrong phone number | Order placed |
 |:---:|:---:|
-| <img src="screenshots/a4-5-checkout-order-placed.png" width="380" alt="Order confirmation"> | <img src="screenshots/a4-6-my-orders.png" width="380" alt="My account page with two orders"> |
-
-## Course topics used
-
-| Topic | Where |
-|---|---|
-| Routing, path parameters, request body | `server/routes/` |
-| Status codes | All routes; table in [`server/README.md`](server/README.md) |
-| Middleware | `server/middlewares/logger.js`, `server/middlewares/auth.js` |
-| Database connection, schemas and queries | `server/utils/db.js`, `server/models/`, `server/routes/` |
-| Password hashing and JWT | `server/routes/auth.js`, `server/utils/token.js` |
-| Input validation with regular expressions | `server/utils/validate.js` |
-| Calling an API with `fetch` and a token | `frontend/js/auth.js`, `data.js`, `checkout.js` |
+| <img src="screenshots/a4-5-checkout-validation.png" width="380" alt="Checkout showing a phone number error"> | <img src="screenshots/a4-6-order-placed.png" width="380" alt="My account page with the new order"> |
 
 ## Checks
 
-Run on 17 December 2026 against the Express server with a new, empty database; all gave the expected result:
+Run on 17 December 2026 against a new test database; all gave the expected result:
 
-| Request | Result |
+| Check | Result |
 |---|---|
-| `GET /api/products` | 200, 25 products |
-| `GET /api/products/prod-new-1` / an unknown id | 200 / 404 |
-| Register with a weak password / valid details / the same email again | 400 / 201 / 409 |
-| Log in with a wrong password / with `{"$ne": null}` instead of text | 401 / 400 |
-| `POST /api/orders` with no token / with a token | 401 / 201 |
-| `POST /api/orders` with an empty cart / with an extra `price` field / with quantity 11 | 400 / 400 / 400 |
-| `GET /api/orders` and `GET /api/auth/me` with a token | 200 |
-| User record in MongoDB | Contains a bcrypt hash, not the password |
-| In the browser: register, add to cart, check out, open My account | Order placed and listed; no console messages |
-
-## Known limits
-
-- No real emails are sent, although the confirmation page mentions updates.
-- The token is kept in `localStorage`, which JavaScript can read. The semester project uses an `httpOnly` session cookie for its pages.
-- There is no admin panel and no limit on login attempts.
-
-**Next step:** the [semester project](../../web-app) rebuilds this store with pages rendered on the server (EJS) and adds an admin panel and a live site.
+| `GET /api/products` / one product / an unknown id | 200 (23 products) / 200 / 404 |
+| Register with bad input / valid details / the same email again | 400 / 201 / 409 |
+| Log in with a wrong password / with `{"$ne": null}` instead of text | 401 / 401 |
+| `POST /api/orders` with no token / empty cart / wrong size / 3 of one product / bad phone | 401 / 400 / 400 / 400 / 400 |
+| `POST /api/orders` with an extra `price: 1` | 201; the price is ignored and the database price is used |
+| `GET /api/orders` (all orders) as a customer / as admin | 403 / 200 |
+| Website: add 5 of one product | The cart holds 2 (the limit) |
+| Website: checkout with a wrong phone / correct details | 400, form shown again / order saved |
+| Website: `/admin` logged out / customer / admin | Redirect to login / redirect / 200 |

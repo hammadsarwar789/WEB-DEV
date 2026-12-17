@@ -1,0 +1,54 @@
+<div class="container shop-page">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb product-breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <% if (category) { %>
+            <li class="breadcrumb-item"><a href="/shop">Shop</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= category.name %></li>
+            <% } else { %>
+            <li class="breadcrumb-item active" aria-current="page">Shop</li>
+            <% } %>
+        </ol>
+    </nav>
+
+    <h1 class="page-title"><%= heading %></h1>
+    <% if (category && category.description) { %><p class="shop-intro"><%= category.description %></p><% } %>
+
+    <!-- Category chips + sort: plain links and a GET form, no JavaScript needed -->
+    <div class="shop-toolbar">
+        <ul class="shop-chips" aria-label="Categories">
+            <li><a class="shop-chip<%= !category && !search ? ' active' : '' %>" href="/shop">All</a></li>
+            <% categories.forEach(function (c) { %>
+            <li><a class="shop-chip<%= category && category.id === c.id ? ' active' : '' %>" href="/shop/category/<%= c.slug %>"><%= c.name %></a></li>
+            <% }) %>
+        </ul>
+        <form class="shop-sort" method="GET">
+            <% if (search) { %><input type="hidden" name="q" value="<%= search %>"><% } %>
+            <label for="sort" class="shop-sort__label">Sort</label>
+            <select id="sort" name="sort" class="form-select form-select-sm" data-autosubmit>
+                <option value="featured"<%= sort === 'featured' ? ' selected' : '' %>>Featured</option>
+                <option value="price-asc"<%= sort === 'price-asc' ? ' selected' : '' %>>Price, low to high</option>
+                <option value="price-desc"<%= sort === 'price-desc' ? ' selected' : '' %>>Price, high to low</option>
+                <option value="name"<%= sort === 'name' ? ' selected' : '' %>>Name, A-Z</option>
+            </select>
+            <noscript><button type="submit" class="btn btn-sm btn-dark">Apply</button></noscript>
+        </form>
+    </div>
+
+    <p class="cart-page-count"><%= totalProducts %> product<%= totalProducts === 1 ? '' : 's' %></p>
+
+    <% if (products.length === 0) { %>
+    <div class="cart-page-empty">
+        <p>No products found<%= search ? ' for "' + search + '"' : '' %>.</p>
+        <a href="/shop" class="btn btn-dark">See all products</a>
+    </div>
+    <% } else { %>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 shop-grid">
+        <% products.forEach(function (product) { %>
+        <div class="col"><%- include('../partials/product-card', { product: product }) %></div>
+        <% }) %>
+    </div>
+    <% } %>
+
+    <%- include('../partials/pagination', { baseQuery: Object.assign({}, search ? { q: search } : {}, sort !== 'featured' ? { sort: sort } : {}) }) %>
+</div>

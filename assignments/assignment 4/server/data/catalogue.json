@@ -1,0 +1,497 @@
+{
+  "categories": [
+    {
+      "key": "shoes",
+      "name": "Shoes",
+      "description": "Heels, pumps, boots and sneakers for the new season.",
+      "bannerDesktop": "/assets/banners/shoes-desktop.jpg",
+      "bannerMobile": "/assets/banners/shoes-mobile.jpg",
+      "bannerSubtitle": "WEARING NOW",
+      "sortOrder": 1
+    },
+    {
+      "key": "jackets",
+      "name": "Jackets & Coats",
+      "description": "Bombers, gilets, puffers and trench coats.",
+      "bannerDesktop": "/assets/banners/jackets-desktop.jpg",
+      "bannerMobile": "/assets/banners/jackets-mobile.jpg",
+      "bannerSubtitle": "",
+      "sortOrder": 2
+    },
+    {
+      "key": "sweaters",
+      "name": "Sweaters & Cardigans",
+      "description": "Knits, jumpers and polos for colder days.",
+      "bannerDesktop": "/assets/banners/sweaters-desktop.jpg",
+      "bannerMobile": "/assets/banners/sweaters-mobile.jpg",
+      "bannerSubtitle": "",
+      "sortOrder": 3
+    },
+    {
+      "key": "bags",
+      "name": "Bags",
+      "description": "Crossbody bags, totes and travel kits in leather and suede.",
+      "bannerDesktop": "/assets/banners/bags-desktop.jpg",
+      "bannerMobile": "/assets/banners/bags-mobile.jpg",
+      "bannerSubtitle": "",
+      "sortOrder": 4
+    },
+    {
+      "key": "bottoms",
+      "name": "Bottoms",
+      "description": "Trousers and pleated pants.",
+      "bannerDesktop": "",
+      "bannerMobile": "",
+      "bannerSubtitle": "",
+      "sortOrder": 5
+    }
+  ],
+  "products": [
+    {
+      "category": "sweaters",
+      "name": "TIPPED EDGE SWEATER",
+      "color": "Beige",
+      "price": 9950,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/tipped-edge-sweater-beige-1.jpg",
+        "/assets/products/tipped-edge-sweater-beige-2.jpg",
+        "/assets/products/tipped-edge-sweater-beige-3.jpg"
+      ],
+      "featured": true,
+      "description": "TIPPED EDGE SWEATER in Beige. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "jackets",
+      "name": "DAILY BOMBER",
+      "color": "Green",
+      "price": 12950,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/products/daily-bomber-green-1.jpg",
+        "/assets/products/daily-bomber-green-2.jpg",
+        "/assets/products/daily-bomber-green-3.jpg"
+      ],
+      "featured": true,
+      "description": "DAILY BOMBER in Green. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "bottoms",
+      "name": "COMO PLEATED PANTS",
+      "color": "Brown",
+      "price": 10950,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/como-pleated-pants-brown-1.jpg",
+        "/assets/products/como-pleated-pants-brown-2.jpg",
+        "/assets/products/como-pleated-pants-brown-3.jpg"
+      ],
+      "featured": true,
+      "description": "COMO PLEATED PANTS in Brown. Part of LAMA's Bottoms edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "jackets",
+      "name": "EVERYDAY GILET",
+      "color": "Black",
+      "price": 11950,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/products/everyday-gilet-black-1.jpg",
+        "/assets/products/everyday-gilet-black-2.jpg",
+        "/assets/products/everyday-gilet-black-3.jpg"
+      ],
+      "featured": true,
+      "description": "EVERYDAY GILET in Black. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "jackets",
+      "name": "SILKY TRENCH STYLE COAT",
+      "color": "Brown",
+      "price": 14950,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/silky-trench-style-coat-brown-1.jpg",
+        "/assets/products/silky-trench-style-coat-brown-2.jpg",
+        "/assets/products/silky-trench-style-coat-brown-3.jpg"
+      ],
+      "featured": true,
+      "description": "SILKY TRENCH STYLE COAT in Brown. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "shoes",
+      "name": "TANGO LONG STRAP HEELS",
+      "color": "Bronze",
+      "price": 8950,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "images": [
+        "/assets/products/tango-long-strap-heels-bronze-1.jpg",
+        "/assets/products/tango-long-strap-heels-bronze-2.jpg",
+        "/assets/products/tango-long-strap-heels-bronze-3.jpg"
+      ],
+      "featured": false,
+      "description": "TANGO LONG STRAP HEELS in Bronze. Part of LAMA's Shoes edit for Fall Winter '26 – easy to style and made to be worn every day. EU sizes. If you are between two sizes, choose the larger one."
+    },
+    {
+      "category": "shoes",
+      "name": "SUEDE CHUKKA BOOTS",
+      "color": "Taupe",
+      "price": 11950,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "images": [
+        "/assets/products/suede-chukka-boots-taupe-1.jpg",
+        "/assets/products/suede-chukka-boots-taupe-2.jpg",
+        "/assets/products/suede-chukka-boots-taupe-3.jpg"
+      ],
+      "featured": false,
+      "description": "SUEDE CHUKKA BOOTS in Taupe. Part of LAMA's Shoes edit for Fall Winter '26 – easy to style and made to be worn every day. EU sizes. If you are between two sizes, choose the larger one."
+    },
+    {
+      "category": "shoes",
+      "name": "CLASSIC LEATHER HEELS",
+      "color": "Wine",
+      "price": 10950,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "images": [
+        "/assets/products/classic-leather-heels-wine-1.jpg",
+        "/assets/products/classic-leather-heels-wine-2.jpg",
+        "/assets/products/classic-leather-heels-wine-3.jpg"
+      ],
+      "featured": false,
+      "description": "CLASSIC LEATHER HEELS in Wine. Part of LAMA's Shoes edit for Fall Winter '26 – easy to style and made to be worn every day. EU sizes. If you are between two sizes, choose the larger one."
+    },
+    {
+      "category": "shoes",
+      "name": "RETRO LEATHER SNEAKERS",
+      "color": "Black",
+      "price": 12950,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46"
+      ],
+      "images": [
+        "/assets/products/retro-leather-sneakers-black-1.jpg",
+        "/assets/products/retro-leather-sneakers-black-2.jpg",
+        "/assets/products/retro-leather-sneakers-black-3.jpg"
+      ],
+      "featured": false,
+      "description": "RETRO LEATHER SNEAKERS in Black. Part of LAMA's Shoes edit for Fall Winter '26 – easy to style and made to be worn every day. EU sizes. If you are between two sizes, choose the larger one."
+    },
+    {
+      "category": "shoes",
+      "name": "JOELLE LEATHER PUMPS",
+      "color": "Camel",
+      "price": 7450,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "images": [
+        "/assets/products/joelle-leather-pumps-camel-1.jpg",
+        "/assets/products/joelle-leather-pumps-camel-2.jpg",
+        "/assets/products/joelle-leather-pumps-camel-3.jpg"
+      ],
+      "featured": false,
+      "description": "JOELLE LEATHER PUMPS in Camel. Part of LAMA's Shoes edit for Fall Winter '26 – easy to style and made to be worn every day. EU sizes. If you are between two sizes, choose the larger one."
+    },
+    {
+      "category": "jackets",
+      "name": "BOMBER JACKET",
+      "color": "Grey",
+      "price": 13950,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/products/bomber-jacket-grey-1.jpg",
+        "/assets/products/bomber-jacket-grey-2.jpg",
+        "/assets/products/bomber-jacket-grey-3.jpg"
+      ],
+      "featured": false,
+      "description": "BOMBER JACKET in Grey. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "jackets",
+      "name": "WIND BREAKER",
+      "color": "Beige",
+      "price": 13950,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/products/wind-breaker-beige-1.jpg",
+        "/assets/products/wind-breaker-beige-2.jpg",
+        "/assets/products/wind-breaker-beige-3.jpg"
+      ],
+      "featured": false,
+      "description": "WIND BREAKER in Beige. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "jackets",
+      "name": "BASIC PUFFER GILET",
+      "color": "Khaki",
+      "price": 9950,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/products/basic-puffer-gilet-khaki-1.jpg",
+        "/assets/products/basic-puffer-gilet-khaki-2.jpg",
+        "/assets/products/basic-puffer-gilet-khaki-3.jpg"
+      ],
+      "featured": false,
+      "description": "BASIC PUFFER GILET in Khaki. Part of LAMA's Jackets & Coats edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "sweaters",
+      "name": "TAPESTRY JUMPER",
+      "color": "Navy Camel",
+      "price": 11950,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/tapestry-jumper-navy-camel-1.jpg",
+        "/assets/products/tapestry-jumper-navy-camel-2.jpg",
+        "/assets/products/tapestry-jumper-navy-camel-3.jpg"
+      ],
+      "featured": false,
+      "description": "TAPESTRY JUMPER in Navy Camel. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "sweaters",
+      "name": "SHORT KNIT POLO",
+      "color": "Brown",
+      "price": 8450,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/short-knit-polo-brown-1.jpg",
+        "/assets/products/short-knit-polo-brown-2.jpg",
+        "/assets/products/short-knit-polo-brown-3.jpg"
+      ],
+      "featured": false,
+      "description": "SHORT KNIT POLO in Brown. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "sweaters",
+      "name": "SHORT KNIT POLO",
+      "color": "Light Blue",
+      "price": 8450,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/short-knit-polo-light-blue-1.jpg",
+        "/assets/products/short-knit-polo-light-blue-2.jpg",
+        "/assets/products/short-knit-polo-light-blue-3.jpg"
+      ],
+      "featured": false,
+      "description": "SHORT KNIT POLO in Light Blue. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "sweaters",
+      "name": "RIBBED BODYCON SWEATER",
+      "color": "Red",
+      "price": 6450,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/ribbed-bodycon-sweater-red-1.jpg",
+        "/assets/products/ribbed-bodycon-sweater-red-2.jpg"
+      ],
+      "featured": false,
+      "description": "RIBBED BODYCON SWEATER in Red. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "sweaters",
+      "name": "RIBBED BODYCON SWEATER",
+      "color": "Dark Brown",
+      "price": 6450,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/products/ribbed-bodycon-sweater-dark-brown-1.jpg",
+        "/assets/products/ribbed-bodycon-sweater-dark-brown-2.jpg",
+        "/assets/products/ribbed-bodycon-sweater-dark-brown-3.jpg"
+      ],
+      "featured": false,
+      "description": "RIBBED BODYCON SWEATER in Dark Brown. Part of LAMA's Sweaters & Cardigans edit for Fall Winter '26 – easy to style and made to be worn every day. Regular fit – choose your usual size."
+    },
+    {
+      "category": "bags",
+      "name": "CONCERT CROSSBODY BAG",
+      "color": "Coffee",
+      "price": 11950,
+      "sizes": [
+        "UNIVERSAL"
+      ],
+      "images": [
+        "/assets/products/concert-crossbody-bag-coffee-1.jpg",
+        "/assets/products/concert-crossbody-bag-coffee-2.jpg",
+        "/assets/products/concert-crossbody-bag-coffee-3.jpg"
+      ],
+      "featured": false,
+      "description": "CONCERT CROSSBODY BAG in Coffee. Part of LAMA's Bags edit for Fall Winter '26 – easy to style and made to be worn every day. One size."
+    },
+    {
+      "category": "bags",
+      "name": "SUEDE LEATHER TOTE",
+      "color": "Brown",
+      "price": 22950,
+      "sizes": [
+        "UNIVERSAL"
+      ],
+      "images": [
+        "/assets/products/suede-leather-tote-brown-1.jpg",
+        "/assets/products/suede-leather-tote-brown-2.jpg",
+        "/assets/products/suede-leather-tote-brown-3.jpg"
+      ],
+      "featured": false,
+      "description": "SUEDE LEATHER TOTE in Brown. Part of LAMA's Bags edit for Fall Winter '26 – easy to style and made to be worn every day. One size."
+    },
+    {
+      "category": "bags",
+      "name": "LEATHER TRAVEL KIT",
+      "color": "Dark Brown",
+      "price": 7450,
+      "sizes": [
+        "UNI"
+      ],
+      "images": [
+        "/assets/products/leather-travel-kit-dark-brown-1.jpg",
+        "/assets/products/leather-travel-kit-dark-brown-2.jpg",
+        "/assets/products/leather-travel-kit-dark-brown-3.jpg"
+      ],
+      "featured": false,
+      "description": "LEATHER TRAVEL KIT in Dark Brown. Part of LAMA's Bags edit for Fall Winter '26 – easy to style and made to be worn every day. One size."
+    },
+    {
+      "category": "bags",
+      "name": "LEATHER TRAVEL KIT",
+      "color": "Black",
+      "price": 8950,
+      "sizes": [
+        "UNIVERSAL"
+      ],
+      "images": [
+        "/assets/products/leather-travel-kit-black-1.jpg",
+        "/assets/products/leather-travel-kit-black-2.jpg",
+        "/assets/products/leather-travel-kit-black-3.jpg"
+      ],
+      "featured": false,
+      "description": "LEATHER TRAVEL KIT in Black. Part of LAMA's Bags edit for Fall Winter '26 – easy to style and made to be worn every day. One size."
+    },
+    {
+      "category": "bags",
+      "name": "BRUNCH SHOULDER BAG",
+      "color": "Black",
+      "price": 11950,
+      "sizes": [
+        "UNIVERSAL"
+      ],
+      "images": [
+        "/assets/products/brunch-shoulder-bag-black-1.jpg",
+        "/assets/products/brunch-shoulder-bag-black-2.jpg",
+        "/assets/products/brunch-shoulder-bag-black-3.jpg"
+      ],
+      "featured": false,
+      "description": "BRUNCH SHOULDER BAG in Black. Part of LAMA's Bags edit for Fall Winter '26 – easy to style and made to be worn every day. One size."
+    }
+  ]
+}

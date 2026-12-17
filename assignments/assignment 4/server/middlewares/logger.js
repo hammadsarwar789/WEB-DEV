@@ -1,9 +1,12 @@
-// Custom middleware: logs method, path, status and time of every request.
-// Never logs headers or bodies, because they can hold passwords and tokens.
-module.exports = function logger(req, res, next) {
-  const start = Date.now();
+// Logs every request with its status code and how long it took, e.g.
+// GET /shop?page=2 200 - 12.4 ms
+const logger = (req, res, next) => {
+  const start = process.hrtime.bigint();
   res.on('finish', () => {
-    console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start} ms)`);
+    const ms = Number(process.hrtime.bigint() - start) / 1e6;
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} - ${ms.toFixed(1)} ms`);
   });
   next();
 };
+
+module.exports = logger;

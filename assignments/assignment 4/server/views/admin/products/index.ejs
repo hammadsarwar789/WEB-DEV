@@ -1,0 +1,71 @@
+<%
+  function sortLink(field, label) {
+    var order = sortField === field && sortOrder === 'asc' ? 'desc' : 'asc';
+    var arrow = sortField === field ? (sortOrder === 'asc' ? ' ↑' : ' ↓') : '';
+    var q2 = new URLSearchParams(Object.assign({ sort: field, order: order }, q ? { q: q } : {}));
+    return '<a href="/admin/products?' + q2 + '" class="sort-link">' + label + arrow + '</a>';
+  }
+  function pageLink(n) {
+    return '/admin/products?' + new URLSearchParams(Object.assign({ page: n, sort: sortField, order: sortOrder }, q ? { q: q } : {}));
+  }
+%>
+<section class="admin-card">
+    <div class="admin-card__head">
+        <form class="d-flex gap-2" method="GET" role="search">
+            <input type="search" name="q" value="<%= q %>" class="form-control form-control-sm" placeholder="Search by name" aria-label="Search products">
+            <button class="btn btn-sm btn-outline-dark" type="submit">Search</button>
+        </form>
+        <a href="/admin/products/new" class="btn btn-dark btn-sm">+ Add product</a>
+    </div>
+    <p class="text-muted small"><%= totalProducts %> product<%= totalProducts === 1 ? '' : 's' %></p>
+
+    <div class="table-responsive">
+        <table class="table admin-table align-middle">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th><%- sortLink('name', 'Name') %></th>
+                    <th><%- sortLink('color', 'Colour') %></th>
+                    <th><%- sortLink('price', 'Price') %></th>
+                    <th>Category</th>
+                    <th>Sizes</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (products.length === 0) { %>
+                <tr><td colspan="7" class="text-center text-muted py-4">No products found.</td></tr>
+                <% } %>
+                <% products.forEach(function (product) { %>
+                <tr>
+                    <td><img src="<%= product.image %>" alt="" class="admin-thumb" width="48" height="64"></td>
+                    <td>
+                        <a href="/product/<%= product.slug %>" target="_blank" rel="noopener"><strong><%= product.name %></strong></a>
+                        <% if (product.featured) { %><span class="status status--featured">Featured</span><% } %>
+                    </td>
+                    <td><%= product.color %></td>
+                    <td><%= formatPrice(product.price) %></td>
+                    <td><%= product.category ? product.category.name : 'Uncategorised' %></td>
+                    <td class="small"><%= product.sizes.join(', ') %></td>
+                    <td class="text-end text-nowrap">
+                        <a href="/admin/products/edit/<%= product.id %>" class="btn btn-sm btn-outline-dark">Edit</a>
+                        <form action="/admin/products/delete/<%= product.id %>" method="POST" class="d-inline" data-confirm="Delete <%= product.name %> (<%= product.color %>)?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <% if (totalPages > 1) { %>
+    <nav aria-label="Pages">
+        <ul class="pagination pagination-sm justify-content-center admin-pagination">
+            <% for (var i = 1; i <= totalPages; i++) { %>
+            <li class="page-item<%= i === currentPage ? ' active' : '' %>"><a class="page-link" href="<%= pageLink(i) %>"><%= i %></a></li>
+            <% } %>
+        </ul>
+    </nav>
+    <% } %>
+</section>

@@ -32,7 +32,7 @@ npm run dev      # http://localhost:5000 (MongoDB must be running)
 | Assignment 2 | Static home and product pages: HTML, CSS, Bootstrap, JavaScript | [`assignments/assignment 2`](assignments/assignment%202) |
 | Midterm | Mega menu, validated checkout form, mini cart ([live](https://hammadsarwar789.github.io/WEB-DEV/)) | [`midterm`](midterm) |
 | Assignment 3 | Cart page, regex validation, products loaded with `fetch` | [`assignments/assignment 3`](assignments/assignment%203) |
-| Assignment 4 | Express + MongoDB API, register / login with JWT, protected orders | [`assignments/assignment 4`](assignments/assignment%204) |
+| Assignment 4 | Express + MongoDB store: REST API with JWT, login, protected orders, EJS pages, admin panel | [`assignments/assignment 4`](assignments/assignment%204) |
 | **Semester project** | Rebuilt with server-rendered pages (EJS): sessions, admin panel, REST API, deployment | [`web-app`](web-app) |
 
 ## Everything in this repository

@@ -1,0 +1,72 @@
+<%# One form for "new" and "edit". product is null for a new product. %>
+<% var p = product || { name: '', color: '', price: '', sizes: [], description: '', images: [], featured: false, category: null }; %>
+<section class="admin-card admin-card--form">
+    <form action="<%= product ? '/admin/products/edit/' + product.id : '/admin/products' %>" method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="name" class="form-label">Product name</label>
+                <input type="text" id="name" name="name" class="form-control" required maxlength="80" value="<%= p.name %>">
+            </div>
+            <div class="col-md-3">
+                <label for="color" class="form-label">Colour</label>
+                <input type="text" id="color" name="color" class="form-control" required maxlength="40" value="<%= p.color %>">
+            </div>
+            <div class="col-md-3">
+                <label for="price" class="form-label">Price (Rs.)</label>
+                <input type="number" id="price" name="price" class="form-control" required min="0" step="1" value="<%= p.price %>">
+            </div>
+            <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <select id="category" name="category" class="form-select" required>
+                    <option value="">Choose a category</option>
+                    <% categories.forEach(function (cat) { %>
+                    <option value="<%= cat.id %>"<%= p.category && String(p.category) === cat.id ? ' selected' : '' %>><%= cat.name %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="sizes" class="form-label">Sizes</label>
+                <input type="text" id="sizes" name="sizes" class="form-control" value="<%= p.sizes.join(', ') %>" placeholder="XS, S, M, L, XL" aria-describedby="sizes-hint">
+                <div id="sizes-hint" class="form-text">Separate with commas. Leave empty for one-size items.</div>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="description" class="form-control" rows="3" maxlength="1000"><%= p.description %></textarea>
+            </div>
+
+            <% if (uploadsEnabled) { %>
+            <div class="col-md-6">
+                <label for="images" class="form-label">Upload photos</label>
+                <input type="file" id="images" name="images" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple aria-describedby="images-hint">
+                <div id="images-hint" class="form-text">Up to 5 images, 5 MB each. Uploads go in front of the list on the right.</div>
+            </div>
+            <% } else { %>
+            <div class="col-md-6">
+                <p class="form-label mb-1">Photos</p>
+                <p class="form-text mt-0">This host cannot store uploaded files. Paste image links (https://... or /assets/...) in the box, one per line.</p>
+            </div>
+            <% } %>
+            <div class="col-md-6">
+                <label for="imageUrls" class="form-label">Photo links (one per line, first = main photo)</label>
+                <textarea id="imageUrls" name="imageUrls" class="form-control font-monospace small" rows="4"><%= p.images.join('\n') %></textarea>
+            </div>
+            <% if (p.images.length) { %>
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <% p.images.forEach(function (src) { %><img src="<%= src %>" alt="" class="admin-thumb admin-thumb--lg" width="72" height="96"><% }) %>
+            </div>
+            <% } %>
+
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="featured" name="featured"<%= p.featured ? ' checked' : '' %>>
+                    <label class="form-check-label" for="featured">Featured (shown in the "New" row on the homepage)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-dark"><%= product ? 'Save changes' : 'Create product' %></button>
+            <a href="/admin/products" class="btn btn-outline-dark">Cancel</a>
+        </div>
+    </form>
+</section>

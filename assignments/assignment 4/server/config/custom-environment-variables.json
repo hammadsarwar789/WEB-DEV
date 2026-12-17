@@ -1,0 +1,11 @@
+{
+  "port": {
+    "__name": "PORT",
+    "__format": "json"
+  },
+  "mongoURI": "LAMA_MONGO_URI",
+  "jwtSecret": "LAMA_JWT_SECRET",
+  "sessionSecret": "LAMA_SESSION_SECRET",
+  "adminEmail": "LAMA_ADMIN_EMAIL",
+  "adminPassword": "LAMA_ADMIN_PASSWORD"
+}

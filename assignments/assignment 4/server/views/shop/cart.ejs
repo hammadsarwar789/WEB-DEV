@@ -1,0 +1,66 @@
+<div class="cart-page">
+<div class="container">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb product-breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cart</li>
+        </ol>
+    </nav>
+
+    <h1 class="page-title">Your Cart</h1>
+
+    <% if (cart.lines.length === 0) { %>
+    <div class="cart-page-empty">
+        <p>Your cart is currently empty.</p>
+        <a href="/shop" class="btn btn-dark">Continue shopping</a>
+    </div>
+    <% } else { %>
+    <p class="cart-page-count"><%= cart.count %> item<%= cart.count === 1 ? '' : 's' %> in your cart</p>
+
+    <div class="row g-4 g-xl-5">
+        <div class="col-12 col-lg-8">
+            <div class="cart-lines-head" aria-hidden="true">
+                <span>Product</span><span>Price</span><span>Quantity</span><span>Total</span><span></span>
+            </div>
+            <ul class="cart-lines">
+                <% cart.lines.forEach(function (line) { var p = line.product; %>
+                <li class="cart-line">
+                    <img class="cart-line__img" src="<%= p.image %>" alt="" width="90" height="120">
+                    <div class="cart-line__info">
+                        <a class="cart-line__name" href="/product/<%= p.slug %>"><%= p.name %></a>
+                        <div class="cart-line__variant"><%= p.color %><%= line.size ? ' / ' + line.size : '' %></div>
+                    </div>
+                    <div class="cart-line__price"><span class="cart-line__label">Price </span><%= formatPrice(p.price) %></div>
+
+                    <!-- Quantity: a small form; the [-] and [+] buttons send quantity - 1 / + 1 -->
+                    <form class="input-group input-group-sm cart-line__qty" action="/cart/update" method="POST">
+                        <input type="hidden" name="key" value="<%= line.key %>">
+                        <button type="submit" name="quantity" value="<%= line.quantity - 1 %>" class="btn btn-outline-dark"
+                                aria-label="Decrease quantity of <%= p.name %><%= line.size ? ', size ' + line.size : '' %>">&minus;</button>
+                        <input type="text" class="form-control text-center" value="<%= line.quantity %>" readonly
+                               aria-label="Quantity of <%= p.name %><%= line.size ? ', size ' + line.size : '' %>">
+                        <button type="submit" name="quantity" value="<%= line.quantity + 1 %>" class="btn btn-outline-dark"
+                                <%= line.quantity >= MAX_PER_PRODUCT ? 'disabled' : '' %>
+                                aria-label="Increase quantity of <%= p.name %><%= line.size ? ', size ' + line.size : '' %>">+</button>
+                    </form>
+
+                    <div class="cart-line__total"><span class="cart-line__label">Total </span><%= formatPrice(line.lineTotal) %></div>
+                    <form action="/cart/remove" method="POST" class="cart-line__remove-form">
+                        <input type="hidden" name="key" value="<%= line.key %>">
+                        <button type="submit" class="cart-line__remove" aria-label="Remove <%= p.name %><%= line.size ? ', size ' + line.size : '' %> from cart">&times;</button>
+                    </form>
+                </li>
+                <% }) %>
+            </ul>
+            <form action="/cart/clear" method="POST">
+                <button type="submit" class="btn btn-link cart-clear-btn">Empty cart</button>
+            </form>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <%- include('../partials/order-summary', { showButtons: true }) %>
+        </div>
+    </div>
+    <% } %>
+</div>
+</div>

@@ -1,25 +1,21 @@
-// Auth check for protected routes: reads "Authorization: Bearer <token>", verifies the token
-// and puts the user in req.user. Any problem -> 401.
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
-const { JWT_SECRET } = require('../utils/token');
-
-module.exports = async function auth(req, res, next) {
-  const [scheme, token] = (req.header('Authorization') || '').split(' ');
-  if (scheme !== 'Bearer' || !token) {
-    return res.status(401).json({ detail: 'Please log in to continue' });
+// Session checks for the server-rendered pages
+module.exports = {
+  ensureAuthenticated: function (req, res, next) {
+    if (req.session.user) {
+      return next();
+    }
+    req.flash('error', 'Please log in to continue');
+    res.redirect('/auth/login?next=' + encodeURIComponent(req.originalUrl));
+  },
+  ensureAdmin: function (req, res, next) {
+    if (req.session.user && req.session.user.role === 'admin') {
+      return next();
+    }
+    if (!req.session.user) {
+      req.flash('error', 'Please log in with an admin account');
+      return res.redirect('/auth/login?next=' + encodeURIComponent(req.originalUrl));
+    }
+    req.flash('error', 'Access denied. Admin only.');
+    res.redirect('/');
   }
-
-  let payload;
-  try {
-    payload = jwt.verify(token, JWT_SECRET); // checks the signature and the expiry time
-  } catch (err) {
-    return res.status(401).json({ detail: 'Your login is invalid or has expired, please log in again' });
-  }
-
-  const user = await User.findById(payload.sub);
-  if (!user) return res.status(401).json({ detail: 'This account no longer exists' });
-
-  req.user = user;
-  next();
 };

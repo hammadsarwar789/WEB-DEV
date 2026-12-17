@@ -1,0 +1,8 @@
+{
+  "port": 8000,
+  "mongoURI": "mongodb://127.0.0.1:27017/lama-assignment-4",
+  "jwtSecret": "change-me-local-jwt-secret",
+  "sessionSecret": "change-me-local-session-secret",
+  "adminEmail": "",
+  "adminPassword": ""
+}

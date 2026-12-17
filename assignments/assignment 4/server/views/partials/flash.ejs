@@ -1,0 +1,17 @@
+<%# Flash messages from middlewares/global.js (shown once, then cleared) %>
+<% if ((success_msg && success_msg.length) || (error_msg && error_msg.length)) { %>
+<div class="container flash-messages">
+    <% success_msg.forEach(function (msg) { %>
+    <div class="alert alert-success alert-dismissible fade show flash-alert" role="status">
+        <%= msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <% }) %>
+    <% error_msg.forEach(function (msg) { %>
+    <div class="alert alert-danger alert-dismissible fade show flash-alert" role="alert">
+        <%= msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <% }) %>
+</div>
+<% } %>

@@ -1,0 +1,303 @@
+/* ==========================================================================
+   css/admin.css - LAMA admin panel (views/admin-layout.ejs)
+   Same black / white look as the shop, accent hsl(116, 70%, 45%) from the midterm.
+   ========================================================================== */
+
+:root {
+    --admin-black: #111111;
+    --admin-muted: #6b6b6b;
+    --admin-border: #e5e5e5;
+    --admin-bg: #f6f6f4;
+    --admin-accent: hsl(116, 70%, 45%);
+    --admin-sidebar: 230px;
+}
+
+.admin-body {
+    font-family: "Outfit", system-ui, sans-serif;
+    background: var(--admin-bg);
+    color: var(--admin-black);
+    min-height: 100vh;
+}
+
+/* Sidebar: fixed on the left from 768px, a top bar on phones */
+.admin-sidebar {
+    background: var(--admin-black);
+    color: #fff;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+    text-decoration: none;
+    font-family: "Tenor Sans", serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.admin-brand img {
+    filter: invert(1);
+    height: 32px;
+    width: auto;
+}
+
+.admin-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-nav a,
+.admin-nav__logout {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    color: #d4d4d4;
+    text-decoration: none;
+    border: 0;
+    background: none;
+    border-left: 3px solid transparent;
+    font-size: 0.95rem;
+}
+
+.admin-nav a:hover,
+.admin-nav__logout:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-nav a.active {
+    color: #fff;
+    border-left-color: var(--admin-accent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-nav__sep {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-sidebar__user {
+    margin-top: auto;
+    font-size: 0.85rem;
+    color: #a3a3a3;
+}
+
+.admin-sidebar__user strong {
+    color: #fff;
+}
+
+.admin-main {
+    padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .admin-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--admin-sidebar);
+        overflow-y: auto;
+    }
+
+    .admin-main {
+        margin-left: var(--admin-sidebar);
+        padding: 2rem 2.5rem;
+    }
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-header h1,
+.admin-card h2 {
+    font-family: "Tenor Sans", serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.admin-header h1 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.admin-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--admin-black);
+    padding: 0.2rem 0.6rem;
+}
+
+/* Cards */
+.admin-card {
+    background: #fff;
+    border: 1px solid var(--admin-border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-card h2 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-card--narrow {
+    max-width: 480px;
+}
+
+.admin-card--form {
+    max-width: 900px;
+}
+
+.admin-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.admin-card__head h2 {
+    margin: 0;
+}
+
+/* Dashboard numbers */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-stat {
+    background: #fff;
+    border: 1px solid var(--admin-border);
+    padding: 1.1rem 1.25rem;
+    color: var(--admin-black);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+a.admin-stat:hover {
+    border-color: var(--admin-black);
+}
+
+.admin-stat__label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--admin-muted);
+}
+
+.admin-stat__value {
+    font-size: 1.6rem;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.admin-stat--accent {
+    border-top: 3px solid var(--admin-accent);
+}
+
+/* Tables */
+.admin-table {
+    font-size: 0.92rem;
+    margin-bottom: 0;
+}
+
+.admin-table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--admin-muted);
+    font-weight: 500;
+}
+
+.admin-table a:not(.btn),
+.sort-link {
+    color: var(--admin-black);
+}
+
+.sort-link {
+    text-decoration: none;
+}
+
+.admin-thumb {
+    width: 48px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-thumb--lg {
+    width: 72px;
+    height: 96px;
+}
+
+/* Status pills */
+.status {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid currentColor;
+    margin-left: 0.25rem;
+}
+
+.status--pending   { color: #9a6700; }
+.status--shipped   { color: #0b5cad; }
+.status--delivered { color: #15803d; }
+.status--cancelled { color: #c1121f; }
+.status--featured  { color: #15803d; background: #f0fdf4; }
+
+/* Buttons, pills and pagination in black instead of Bootstrap blue */
+.admin-filter .nav-link {
+    color: var(--admin-black);
+    text-transform: capitalize;
+    border-radius: 0;
+}
+
+.admin-filter .nav-link.active,
+.admin-pagination .page-item.active .page-link {
+    background: var(--admin-black);
+    border-color: var(--admin-black);
+    color: #fff;
+}
+
+.admin-pagination .page-link {
+    color: var(--admin-black);
+}
+
+.admin-body .btn,
+.admin-body .form-control,
+.admin-body .form-select {
+    border-radius: 0;
+}
+
+.admin-body .form-control:focus,
+.admin-body .form-select:focus,
+.admin-body .form-check-input:focus {
+    border-color: var(--admin-black);
+    box-shadow: 0 0 0 0.2rem hsla(116, 70%, 45%, 0.25);
+}
+
+.admin-body .form-check-input:checked {
+    background-color: var(--admin-black);
+    border-color: var(--admin-black);
+}

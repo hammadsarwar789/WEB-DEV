@@ -1,18 +1,14 @@
-// Creates the login token (JWT)
-const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const { getSecret } = require('./secrets');
 
-const TOKEN_HOURS = Number(process.env.TOKEN_HOURS) || 2;
-
-let JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET) {
-  // For development only: a new random secret on each start, so everyone must log in again
-  JWT_SECRET = crypto.randomBytes(48).toString('hex');
-  console.warn('JWT_SECRET is not set: using a random secret for this run');
+// Same payload shape for every API login: { user: { id, role } }, valid for 10 hours
+function makeToken(user) {
+  return jwt.sign({ user: { id: user.id, role: user.role } }, getSecret('jwtSecret'), { expiresIn: '10h' });
 }
 
-function createToken(user) {
-  return jwt.sign({ sub: user.id, name: user.name }, JWT_SECRET, { expiresIn: `${TOKEN_HOURS}h` });
+// What we send back about a user (never the password hash)
+function publicUser(user) {
+  return { id: user.id, name: user.name, email: user.email, role: user.role };
 }
 
-module.exports = { JWT_SECRET, createToken };
+module.exports = { makeToken, publicUser };
