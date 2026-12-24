@@ -1,29 +1,58 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
 
-    <!-- =========================================================================
-         SECTION 3: MAIN CONTENT (Hero Video + Category Rows)
-         ========================================================================= -->
-    <main id="MainContent" role="main">
-
-        <!-- Hero: campaign video from the live site (muted, looping, decorative) -->
-        <section class="hero-section" aria-label="A Theory of Company">
-            <video class="hero-video" autoplay muted loop playsinline preload="auto" width="720" height="990" aria-hidden="true">
-                <source src="/assets/videos/hero.mp4" type="video/mp4">
-            </video>
-            <div class="hero-overlay">
-                <h1 class="hero-title">A THEORY OF COMPANY</h1>
-                <div class="hero-btn-group">
-                    <a href="#section-new" class="btn btn-light">Shop Woman</a>
-                    <a href="#section-new" class="btn btn-light">Shop Man</a>
-                </div>
+<main id="MainContent" role="main">
+    <!-- Hero: campaign video (muted, looping, decorative) -->
+    <section class="hero-section" aria-label="A Theory of Company">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" width="720" height="990" aria-hidden="true">
+            <source src="/assets/videos/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <h1 class="hero-title">A THEORY OF COMPANY</h1>
+            <div class="hero-btn-group">
+                <a href="#products" class="btn btn-light">Shop New In</a>
+                <a href="/#products" class="btn btn-light">Shop All</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Dynamic Category Rows (New, Shoes, Jackets & Coats, Sweaters, Bags) -->
-        <div id="homepageCatalogRows"></div>
+    <section id="products" class="container shop-page">
+        <div class="row-header-bar">
+            <h2 class="row-main-title">Shop all</h2>
+        </div>
 
-    </main>
+        <% if (products.length === 0) { %>
+        <p class="cart-page-empty">No products available</p>
+        <% } else { %>
+        <div class="row row-cols-2 row-cols-lg-4 g-3 shop-grid">
+            <% products.forEach(function (product) { %>
+            <div class="col"><%- include('partials/product-card', { product: product }) %></div>
+            <% }) %>
+        </div>
+        <% } %>
+    </section>
 
-<%- include('partials/cart-drawer') %>
+    <!-- Category banners from Assignment 2 -->
+    <% [
+        { file: 'shoes', category: 'Shoes' },
+        { file: 'jackets', category: 'Jackets & Coats' },
+        { file: 'sweaters', category: 'Sweaters & Cardigans' },
+        { file: 'bags', category: 'Bags' }
+    ].forEach(function (b) { %>
+    <section class="category-banner" aria-label="<%= b.category %>">
+        <picture>
+            <source media="(max-width: 767px)" srcset="/assets/banners/<%= b.file %>-mobile.jpg">
+            <img src="/assets/banners/<%= b.file %>-desktop.jpg" alt="" width="1920" height="750" loading="lazy" decoding="async">
+        </picture>
+        <div class="category-banner-overlay">
+            <span class="category-banner-badge">NEW</span>
+            <h2 class="category-banner-title"><%= b.category.toUpperCase() %></h2>
+            <div class="category-banner-btns">
+                <a href="/?category=<%= encodeURIComponent(b.category) %>#products" class="btn btn-light">Shop <%= b.category %></a>
+            </div>
+        </div>
+    </section>
+    <% }) %>
+</main>
+
 <%- include('partials/footer') %>

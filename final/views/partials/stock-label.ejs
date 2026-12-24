@@ -1,0 +1,6 @@
+<%# "Out of stock" when stock is 0, "Low stock" when it is below L. Needs: product %>
+<% if (product.stock === 0) { %>
+<span class="stock-label stock-label--out">Out of stock</span>
+<% } else if (product.stock < L) { %>
+<span class="stock-label stock-label--low">Low stock</span>
+<% } %>

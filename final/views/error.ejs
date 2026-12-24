@@ -1,0 +1,13 @@
+<%# 404 and 500 pages. Needs: title, message %>
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main id="MainContent" role="main" class="cart-page">
+    <div class="container text-center py-5">
+        <h1 class="page-title"><%= title %></h1>
+        <p class="cart-page-count"><%= message %></p>
+        <a href="/" class="btn btn-dark">Back to the homepage</a>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

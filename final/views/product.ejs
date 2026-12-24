@@ -1,108 +1,80 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
+<% var photos = product.photos.length ? product.photos : ['/assets/logo/og-image.jpg']; %>
 
-    <!-- =========================================================================
-         PRODUCT DETAIL (filled from js/data.js by js/product-page.js using ?id= in the URL;
-         the HTML below is the default product, Tipped Edge Sweater)
-         ========================================================================= -->
-    <main id="MainContent" role="main" class="product-page">
-        <div class="container">
+<main id="MainContent" role="main" class="product-page">
+<div class="container">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb product-breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/?category=<%= encodeURIComponent(product.category) %>#products"><%= product.category %></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
+        </ol>
+    </nav>
 
-            <!-- Bootstrap breadcrumb -->
-            <nav aria-label="Breadcrumb">
-                <ol class="breadcrumb product-breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/#section-new" id="productCategoryLink">New In</a></li>
-                    <li class="breadcrumb-item active" aria-current="page" id="productBreadcrumbName">TIPPED EDGE SWEATER</li>
-                </ol>
-            </nav>
-
-            <!-- Bootstrap grid: photos and details stack on phones, sit side by side from 768px -->
-            <div class="row g-4 g-xl-5">
-
-                <!-- Photos: big photo + thumbnail buttons (js/product-page.js swaps the big photo) -->
-                <div class="col-12 col-md-6">
-                    <div class="product-gallery">
-                        <div class="gallery-main">
-                            <img id="productMainImage" src="/assets/products/tipped-edge-sweater-beige-1.jpg" alt="TIPPED EDGE SWEATER in Beige, photo 1 of 3" width="540" height="810" fetchpriority="high">
-                        </div>
-                        <div id="productThumbs" class="gallery-thumbs" role="group" aria-label="Product photos"></div>
-                    </div>
+    <div class="row g-4 g-xl-5">
+        <!-- Photos: big photo + thumbnails (js/shop.js swaps the big photo) -->
+        <div class="col-12 col-md-6">
+            <div class="product-gallery">
+                <div class="gallery-main">
+                    <img id="productMainImage" src="<%= photos[0] %>" alt="<%= product.name %>" width="540" height="810" fetchpriority="high">
                 </div>
+                <% if (photos.length > 1) { %>
+                <div class="gallery-thumbs" role="group" aria-label="Product photos">
+                    <% photos.forEach(function (src, i) { %>
+                    <button type="button" class="gallery-thumb" data-src="<%= src %>" data-alt="<%= product.name %>, photo <%= i + 1 %>"
+                            aria-label="Show photo <%= i + 1 %>" aria-current="<%= i === 0 %>">
+                        <img src="<%= src %>" alt="" width="90" height="135" loading="lazy">
+                    </button>
+                    <% }) %>
+                </div>
+                <% } %>
+            </div>
+        </div>
 
-                <!-- Details -->
-                <div class="col-12 col-md-6">
-                    <div class="product-info">
-                        <h1 id="productName" class="product-info__title">TIPPED EDGE SWEATER</h1>
-                        <p id="productPrice" class="product-info__price">Rs.9,950.00</p>
-                        <p class="product-info__note">Tax included. Free shipping on orders above Rs. 2500.</p>
+        <!-- Details -->
+        <div class="col-12 col-md-6">
+            <div class="product-info">
+                <h1 class="product-info__title"><%= product.name %></h1>
+                <p class="product-info__price"><%= formatPrice(product.price) %></p>
+                <p class="product-info__note">Tax included. Free shipping on orders above Rs. 2500.</p>
 
-                        <p class="product-info__baadmay">
-                            <img src="/assets/icons/baadmay-logo-icon.svg" alt="" width="18" height="18">
-                            <span>or 3 installments of <strong id="productInstallment">Rs.3,316.67</strong> with BaadMay</span>
-                        </p>
+                <p class="product-info__baadmay">
+                    <img src="/assets/icons/baadmay-logo-icon.svg" alt="" width="18" height="18">
+                    <span>or 3 installments of <strong><%= formatPrice(product.price / 3) %></strong> with BaadMay</span>
+                </p>
 
-                        <form id="productForm" class="product-form" novalidate>
-                            <p class="product-label">Colour: <span id="productColour" class="fw-normal">Beige</span></p>
+                <p class="product-label">Category: <span class="fw-normal"><%= product.category %></span></p>
+                <% if (product.color) { %><p class="product-label">Colour: <span class="fw-normal"><%= product.color %></span></p><% } %>
+                <p class="product-label">Availability:
+                    <span class="stock-status<%= product.stock > 0 ? '' : ' stock-status--out' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></span>
+                </p>
 
-                            <!-- Size: Bootstrap "btn-check" radio buttons (one per size in the data) -->
-                            <fieldset class="mt-4">
-                                <legend class="product-label">Size</legend>
-                                <div id="productSizes" class="d-flex flex-wrap gap-2">
-                                    <input type="radio" class="btn-check" name="size" id="size-0" value="XS">
-                                    <label class="btn btn-outline-dark size-btn" for="size-0">XS</label>
-                                    <input type="radio" class="btn-check" name="size" id="size-1" value="S">
-                                    <label class="btn btn-outline-dark size-btn" for="size-1">S</label>
-                                    <input type="radio" class="btn-check" name="size" id="size-2" value="M">
-                                    <label class="btn btn-outline-dark size-btn" for="size-2">M</label>
-                                    <input type="radio" class="btn-check" name="size" id="size-3" value="L">
-                                    <label class="btn btn-outline-dark size-btn" for="size-3">L</label>
-                                    <input type="radio" class="btn-check" name="size" id="size-4" value="XL">
-                                    <label class="btn btn-outline-dark size-btn" for="size-4">XL</label>
-                                </div>
-                            </fieldset>
-                            <p id="productSizeError" class="product-error" role="alert" hidden>Please select a size</p>
-
-                            <!-- Quantity: Bootstrap input-group  [ - ] [ 1 ] [ + ]  (limited to 1-10) -->
-                            <div class="mt-4">
-                                <label for="productQty" class="product-label">Quantity</label>
-                                <div class="input-group qty-group">
-                                    <button type="button" id="qtyMinus" class="btn btn-outline-dark" aria-label="Decrease quantity">&minus;</button>
-                                    <input type="number" id="productQty" class="form-control text-center" value="1" min="1" max="10" inputmode="numeric">
-                                    <button type="button" id="qtyPlus" class="btn btn-outline-dark" aria-label="Increase quantity">+</button>
-                                </div>
-                            </div>
-
-                            <button type="submit" class="btn btn-dark btn-lg w-100 mt-4">Add to Cart</button>
-                        </form>
-
-                        <!-- Native <details> accordions: open and close without any JavaScript -->
-                        <div class="product-details">
-                            <details open>
-                                <summary>Description</summary>
-                                <p id="productDescription">TIPPED EDGE SWEATER in Beige. Part of LAMA's New In edit for Fall Winter '26 &ndash; easy to style and made to be worn every day.</p>
-                            </details>
-                            <details>
-                                <summary>Size &amp; Fit</summary>
-                                <p id="productFit">Regular fit &ndash; choose your usual size.</p>
-                            </details>
-                            <details>
-                                <summary>Shipping &amp; Returns</summary>
-                                <p>Free shipping on orders above Rs. 2500. See <a href="#returns">Returns / Exchanges</a> for how to return or exchange an item.</p>
-                            </details>
-                        </div>
-                    </div>
+                <div class="product-details">
+                    <details open>
+                        <summary>Description</summary>
+                        <p><%= product.description || 'No description yet.' %></p>
+                    </details>
+                    <details>
+                        <summary>Shipping &amp; Returns</summary>
+                        <p>Free shipping on orders above Rs. 2500, otherwise Rs. 250.</p>
+                    </details>
                 </div>
             </div>
-
-            <!-- You may also like: Bootstrap grid of product cards (2 per row on phones, 4 from 768px) -->
-            <section class="related-products" aria-labelledby="relatedTitle">
-                <h2 id="relatedTitle" class="row-main-title">You may also like</h2>
-                <div id="relatedProducts" class="row row-cols-2 row-cols-md-4 g-3"></div>
-            </section>
-
         </div>
-    </main>
+    </div>
 
-<%- include('partials/cart-drawer') %>
+    <% if (related.length) { %>
+    <section class="related-products" aria-labelledby="relatedTitle">
+        <h2 id="relatedTitle" class="row-main-title">You may also like</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+            <% related.forEach(function (p) { %>
+            <div class="col"><%- include('partials/product-card', { product: p }) %></div>
+            <% }) %>
+        </div>
+    </section>
+    <% } %>
+</div>
+</main>
+
 <%- include('partials/footer') %>

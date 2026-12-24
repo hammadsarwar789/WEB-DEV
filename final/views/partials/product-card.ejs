@@ -1,0 +1,21 @@
+<%# One product card, same markup and classes as my Assignment 2 card. Needs: product %>
+<% var photos = product.photos.length ? product.photos : ['/assets/logo/og-image.jpg']; %>
+<article class="product-card">
+    <a class="product-image-box" href="/products/<%= product.id %>" tabindex="-1" aria-hidden="true">
+        <div class="product-image-track">
+            <% photos.forEach(function (src) { %>
+            <img class="product-img" src="<%= src %>" alt="<%= product.name %>" loading="lazy" decoding="async" width="540" height="810">
+            <% }) %>
+        </div>
+        <% if (photos.length > 1) { %>
+        <div class="product-image-dots">
+            <% photos.forEach(function (src, i) { %><span class="product-image-dot<%= i === 0 ? ' active' : '' %>"></span><% }) %>
+        </div>
+        <% } %>
+    </a>
+    <div class="product-meta">
+        <h3 class="product-title"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+        <div class="product-price"><%= formatPrice(product.price) %></div>
+        <div class="product-color-label"><%= product.color || product.category %></div>
+    </div>
+</article>

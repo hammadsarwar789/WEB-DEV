@@ -5,6 +5,8 @@ const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
 const shopRoutes = require('./routes/shop');
+const locals = require('./middleware/locals');
+const { notFound, errorHandler } = require('./middleware/errors');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,8 +18,15 @@ app.set('views', path.join(__dirname, 'views'));
 // CSS, images and browser scripts: /css/base.css is served from public/css/base.css
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Data every page needs (header menu, price format)
+app.use(locals);
+
 // Pages
 app.use('/', shopRoutes);
+
+// Must stay last: 404 page, then the error handler
+app.use(notFound);
+app.use(errorHandler);
 
 // Connect to MongoDB first, then start listening
 mongoose

@@ -1,0 +1,32 @@
+/* css/final.css - the few styles the lab final adds, using the colours and fonts of base.css */
+
+/* Stock labels on the product cards */
+.product-card {
+    position: relative;
+}
+
+.stock-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    padding: 2px 8px;
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-white);
+    background: var(--color-text-main);
+}
+
+.stock-label--low {
+    background: #9a6700;
+}
+
+/* Product page: In stock / Out of stock */
+.stock-status {
+    color: var(--color-success);
+}
+
+.stock-status--out {
+    color: var(--color-sale);
+}
