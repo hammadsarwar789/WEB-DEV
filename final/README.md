@@ -15,7 +15,7 @@ The three numbers are calculated in `config/numbers.js`.
 
 MongoDB must be running, and Node.js 22 is recommended.
 
-1. Copy `.env.example` to `.env` and fill it in:
+1. Copy `.env.example` to `.env` and fill it in. The server stops with a message if one of the last three is missing:
 
 | Variable | What it is |
 |---|---|
