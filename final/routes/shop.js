@@ -55,13 +55,13 @@ router.get('/', async (req, res) => {
 
   const categories = await Product.distinct('category');
 
-  // 4. Under the grid: a banner per category, with its newest 5 products on the plain home page.
-  // Search results, one category and later pages show only the banners.
+  // 4. Only on the plain home page: a banner per category with its newest 5 products.
+  // Search results, one category and later pages end after the grid.
   const plainHome = !q && !category && page === 1;
   const rows = await Promise.all(
-    BANNERS.map(async (banner) => ({
+    (plainHome ? BANNERS : []).map(async (banner) => ({
       ...banner,
-      products: plainHome ? await Product.find({ category: banner.category }).sort(SORTS.newest).limit(5) : []
+      products: await Product.find({ category: banner.category }).sort(SORTS.newest).limit(5)
     }))
   );
 
