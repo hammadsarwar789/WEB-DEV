@@ -3,6 +3,7 @@ require('dotenv').config({ quiet: true }); // copies the values in .env into pro
 
 const path = require('path');
 const express = require('express');
+const mongoose = require('mongoose');
 const shopRoutes = require('./routes/shop');
 
 const app = express();
@@ -18,6 +19,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Pages
 app.use('/', shopRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// Connect to MongoDB first, then start listening
+mongoose
+  .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 })
+  .then(() => {
+    console.log('Connected to MongoDB');
+    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  })
+  .catch((err) => {
+    console.error('Could not connect to MongoDB:', err.message);
+    console.error('Check that MongoDB is running and that MONGO_URI in .env is correct.');
+    process.exit(1);
+  });
