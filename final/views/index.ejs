@@ -18,17 +18,38 @@
 
     <section id="products" class="container shop-page">
         <div class="row-header-bar">
-            <h2 class="row-main-title">Shop all</h2>
+            <h2 class="row-main-title"><%= category || 'Shop all' %></h2>
         </div>
 
-        <% if (products.length === 0) { %>
-        <p class="cart-page-empty">No products available</p>
+        <!-- Search, category and sort: a normal GET form, filled with the current values -->
+        <form class="shop-toolbar" action="/#products" method="GET" role="search">
+            <input type="search" name="q" value="<%= q %>" class="form-control shop-toolbar__search" placeholder="Search by name" aria-label="Search by name">
+            <select name="category" class="form-select" aria-label="Category">
+                <option value="">All categories</option>
+                <% categories.forEach(function (c) { %>
+                <option value="<%= c %>"<%= c === category ? ' selected' : '' %>><%= c %></option>
+                <% }) %>
+            </select>
+            <select name="sort" class="form-select" aria-label="Sort">
+                <option value="newest"<%= sort === 'newest' ? ' selected' : '' %>>Newest</option>
+                <option value="price_asc"<%= sort === 'price_asc' ? ' selected' : '' %>>Price, low to high</option>
+                <option value="price_desc"<%= sort === 'price_desc' ? ' selected' : '' %>>Price, high to low</option>
+            </select>
+            <button type="submit" class="btn btn-dark">Search</button>
+            <% if (q || category) { %><a href="/#products" class="btn btn-outline-dark">Clear</a><% } %>
+        </form>
+
+        <p class="cart-page-count">Showing <%= products.length %> of <%= total %> products</p>
+
+        <% if (total === 0) { %>
+        <p class="cart-page-empty"><%= q || category ? 'No products match your search' : 'No products available' %></p>
         <% } else { %>
         <div class="row row-cols-2 row-cols-lg-4 g-3 shop-grid">
             <% products.forEach(function (product) { %>
             <div class="col"><%- include('partials/product-card', { product: product }) %></div>
             <% }) %>
         </div>
+        <%- include('partials/pagination') %>
         <% } %>
     </section>
 

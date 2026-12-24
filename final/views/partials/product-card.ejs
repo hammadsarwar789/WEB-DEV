@@ -1,6 +1,7 @@
 <%# One product card, same markup and classes as my Assignment 2 card. Needs: product %>
 <% var photos = product.photos.length ? product.photos : ['/assets/logo/og-image.jpg']; %>
 <article class="product-card">
+    <%- include('stock-label', { product: product }) %>
     <a class="product-image-box" href="/products/<%= product.id %>" tabindex="-1" aria-hidden="true">
         <div class="product-image-track">
             <% photos.forEach(function (src) { %>

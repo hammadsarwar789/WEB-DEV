@@ -30,3 +30,14 @@
 .stock-status--out {
     color: var(--color-sale);
 }
+
+/* Search form above the grid */
+.shop-toolbar .form-control,
+.shop-toolbar .form-select {
+    width: auto;
+    border-radius: 0;
+}
+
+.shop-toolbar .shop-toolbar__search {
+    flex: 1 1 220px;
+}

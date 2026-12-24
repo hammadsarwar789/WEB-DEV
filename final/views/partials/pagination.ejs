@@ -1,0 +1,28 @@
+<%# Previous, page numbers, Next. Needs: page, totalPages, q, category, sort %>
+<%
+  // Every link keeps the current search, category and sort
+  function pageLink(n) {
+    return '/?' + new URLSearchParams({ q: q, category: category, sort: sort, page: n }) + '#products';
+  }
+%>
+<nav aria-label="Pages">
+    <ul class="pagination justify-content-center shop-pagination">
+        <% if (page > 1) { %>
+        <li class="page-item"><a class="page-link" href="<%= pageLink(page - 1) %>">Previous</a></li>
+        <% } else { %>
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        <% } %>
+
+        <% for (var n = 1; n <= totalPages; n++) { %>
+        <li class="page-item<%= n === page ? ' active' : '' %>">
+            <a class="page-link" href="<%= pageLink(n) %>"<%- n === page ? ' aria-current="page"' : '' %>><%= n %></a>
+        </li>
+        <% } %>
+
+        <% if (page < totalPages) { %>
+        <li class="page-item"><a class="page-link" href="<%= pageLink(page + 1) %>">Next</a></li>
+        <% } else { %>
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+        <% } %>
+    </ul>
+</nav>
