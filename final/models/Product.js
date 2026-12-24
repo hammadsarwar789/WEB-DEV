@@ -8,7 +8,9 @@ const productSchema = new mongoose.Schema(
     price: {
       type: Number,
       required: [true, 'Price is required'],
-      min: [0, 'Price cannot be below 0']
+      min: [0, 'Price cannot be below 0'],
+      // 1e999 becomes Infinity in JavaScript. (An empty price is reported by "required".)
+      validate: { validator: (v) => v == null || Number.isFinite(v), message: 'Price is too large' }
     },
     category: {
       type: String,
@@ -20,6 +22,7 @@ const productSchema = new mongoose.Schema(
     stock: {
       type: Number,
       min: [0, 'Stock cannot be below 0'],
+      validate: { validator: (v) => v == null || Number.isSafeInteger(v), message: 'Stock must be a whole number' }, // not 1.5
       default: 10
     },
 

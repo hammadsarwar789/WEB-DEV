@@ -7,21 +7,22 @@ const { findProduct, productNotFound } = require('../utils/products');
 
 const router = express.Router();
 
-// Form text -> product fields. An empty stock box is left out, so the default (10) or the old value is used.
+// Form text -> product fields. Spaces around every value are removed first, because
+// Mongoose turns " " into the number 0, but "" into "no value" (so "required" works).
 function productFromForm(body) {
-  const list = (value, separator) =>
-    String(value || '').split(separator).map((item) => item.trim()).filter(Boolean);
+  const field = (name) => String(body[name] ?? '').trim();
+  const list = (name, separator) => field(name).split(separator).map((item) => item.trim()).filter(Boolean);
 
   return {
-    name: body.name,
-    price: body.price,
-    category: body.category,
-    image: body.image,
-    description: body.description,
-    stock: body.stock === '' ? undefined : body.stock,
-    color: body.color,
-    sizes: list(body.sizes, ','),
-    morePhotos: list(body.morePhotos, '\n')
+    name: field('name'),
+    price: field('price'),
+    category: field('category'),
+    image: field('image'),
+    description: field('description'),
+    stock: field('stock') || undefined, // empty: the default (10) or the old value is used
+    color: field('color'),
+    sizes: list('sizes', ','),
+    morePhotos: list('morePhotos', '\n')
   };
 }
 
