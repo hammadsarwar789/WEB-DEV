@@ -1,5 +1,6 @@
 // Admin pages. app.js mounts this router at /admin, so '/login' here means /admin/login.
 const express = require('express');
+const adminOrderRoutes = require('./adminOrders');
 const requireAdmin = require('../middleware/requireAdmin');
 const Product = require('../models/Product');
 const { findProduct, productNotFound } = require('../utils/products');
@@ -71,6 +72,8 @@ router.post('/logout', (req, res, next) => {
     res.redirect('/admin/login');
   });
 });
+
+router.use('/orders', adminOrderRoutes);
 
 // GET /admin : shortcut
 router.get('/', (req, res) => res.redirect('/admin/products'));

@@ -3,6 +3,7 @@
 <% var photos = product.photos.length ? product.photos : ['/assets/logo/og-image.jpg']; %>
 
 <main id="MainContent" role="main" class="product-page">
+<%- include('partials/flash') %>
 <div class="container">
     <nav aria-label="Breadcrumb">
         <ol class="breadcrumb product-breadcrumb">
@@ -49,6 +50,30 @@
                 <p class="product-label">Availability:
                     <span class="stock-status<%= product.stock > 0 ? '' : ' stock-status--out' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></span>
                 </p>
+
+                <form class="product-form" action="/cart/add/<%= product.id %>" method="POST">
+                    <input type="hidden" name="back" value="/products/<%= product.id %>">
+                    <% if (product.sizes.length) { %>
+                    <fieldset class="mt-4">
+                        <legend class="product-label">Size</legend>
+                        <div class="d-flex flex-wrap gap-2">
+                            <% product.sizes.forEach(function (s, i) { %>
+                            <input type="radio" class="btn-check" name="size" id="size-<%= i %>" value="<%= s %>" required>
+                            <label class="btn btn-outline-dark size-btn" for="size-<%= i %>"><%= s %></label>
+                            <% }) %>
+                        </div>
+                    </fieldset>
+                    <% } %>
+                    <div class="mt-4">
+                        <label for="productQty" class="product-label">Quantity (at most <%= MAX_PER_PRODUCT %>)</label>
+                        <div class="input-group qty-group" data-stepper>
+                            <button type="button" class="btn btn-outline-dark" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                            <input type="number" id="productQty" name="quantity" class="form-control text-center" value="1" min="1" max="<%= Math.max(Math.min(MAX_PER_PRODUCT, product.stock), 1) %>" inputmode="numeric">
+                            <button type="button" class="btn btn-outline-dark" data-step="1" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark btn-lg w-100 mt-3"<%= product.stock === 0 ? ' disabled' : '' %>><%= product.stock === 0 ? 'Out of stock' : 'Add to Cart' %></button>
+                </form>
 
                 <div class="product-details">
                     <details open>

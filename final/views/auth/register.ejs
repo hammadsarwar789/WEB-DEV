@@ -1,0 +1,49 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="MainContent" role="main">
+<%- include('../partials/flash') %>
+<% function invalid(f) { return errors[f] ? ' is-invalid' : ''; } %>
+<div class="account-page cart-page">
+<div class="container">
+    <div class="auth-card">
+        <h1 class="page-title">Create account</h1>
+        <p class="auth-card__intro">Save your details and follow your orders.</p>
+
+        <form action="/auth/register" method="POST">
+            <input type="hidden" name="next" value="<%= next %>">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full name</label>
+                <input id="name" name="name" type="text" class="form-control<%= invalid('name') %>" required minlength="3" maxlength="50"
+                       autocomplete="name" value="<%= form.name || '' %>" aria-describedby="name-error">
+                <div id="name-error" class="invalid-feedback"><%= errors.name || '' %></div>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" class="form-control<%= invalid('email') %>" required
+                       autocomplete="email" value="<%= form.email || '' %>" aria-describedby="email-error">
+                <div id="email-error" class="invalid-feedback"><%= errors.email || '' %></div>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" name="password" type="password" class="form-control<%= invalid('password') %>" required minlength="8"
+                       autocomplete="new-password" aria-describedby="password-hint password-error">
+                <div id="password-hint" class="form-text">At least 8 characters.</div>
+                <div id="password-error" class="invalid-feedback"><%= errors.password || '' %></div>
+            </div>
+            <div class="mb-4">
+                <label for="confirmPassword" class="form-label">Confirm password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" class="form-control<%= invalid('confirmPassword') %>" required minlength="8"
+                       autocomplete="new-password" aria-describedby="confirm-error">
+                <div id="confirm-error" class="invalid-feedback"><%= errors.confirmPassword || '' %></div>
+            </div>
+            <button type="submit" class="btn btn-dark btn-lg w-100">Create account</button>
+        </form>
+
+        <p class="auth-card__switch">Already have an account? <a href="/auth/login<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Log in</a></p>
+    </div>
+</div>
+</div>
+</main>
+
+<%- include('../partials/footer') %>

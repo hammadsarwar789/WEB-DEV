@@ -67,7 +67,7 @@
                 </ul>
             </nav>
 
-            <!-- Right: search -->
+            <!-- Right: search, account, cart -->
             <div class="header-right d-flex align-items-center gap-1">
                 <button type="button" id="searchTriggerBtn" class="header-icon-btn" aria-label="Open search dialog" aria-expanded="false">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -76,6 +76,52 @@
                     </svg>
                 </button>
 
+                <% if (isAdmin) { %>
+                <a href="/admin/products" class="header-admin-link" title="Admin panel">Admin</a>
+                <% } %>
+
+                <a href="<%= user ? '/account' : '/auth/login' %>" class="header-icon-btn header-auth-link<%= user ? ' is-logged-in' : '' %>"
+                   aria-label="<%= user ? 'My account (' + user.name + ')' : 'Log in to customer account' %>">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <!-- Cart icon: a real link to /cart; js/shop.js opens the mini cart instead -->
+                <a href="/cart" id="cartTriggerBtn" class="header-icon-btn" aria-label="Cart, <%= cart.count %> item<%= cart.count === 1 ? '' : 's' %>" aria-controls="miniCart" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="headerCartBadge" class="cart-count-badge badge rounded-pill text-bg-dark" data-count="<%= cart.count %>"><%= cart.count %></span>
+                </a>
+
+                <!-- Mini cart under the cart icon -->
+                <div id="miniCart" class="mini-cart" role="region" aria-label="Mini cart" hidden>
+                    <p class="mini-cart__title">Your cart</p>
+                    <% if (cart.lines.length === 0) { %>
+                    <p class="mini-cart__empty">Your cart is empty.</p>
+                    <% } else { %>
+                    <ul class="mini-cart__list">
+                        <% cart.lines.forEach(function (line) { %>
+                        <li class="mini-cart__item">
+                            <span class="mini-cart__name"><%= line.product.name %><% if (line.size) { %> / <%= line.size %><% } %> &times; <%= line.quantity %></span>
+                            <span class="mini-cart__price"><%= formatPrice(line.lineTotal) %></span>
+                            <form action="/cart/remove" method="POST" class="mini-cart__remove-form">
+                                <input type="hidden" name="key" value="<%= line.key %>">
+                                <input type="hidden" name="back" value="<%= currentPath %>">
+                                <button type="submit" class="mini-cart__remove btn btn-link p-0">Remove</button>
+                            </form>
+                        </li>
+                        <% }) %>
+                    </ul>
+                    <% } %>
+                    <p class="mini-cart__total"><span>Total</span> <strong><%= formatPrice(cart.subtotal) %></strong></p>
+                    <a href="/cart" class="btn btn-outline-dark w-100 mb-2">View cart</a>
+                    <a href="/checkout" class="btn btn-dark w-100 mini-cart__checkout">Checkout</a>
+                </div>
             </div>
 
         </div>
@@ -115,6 +161,7 @@
                 </ul>
             </details>
             <% }) %>
+            <p class="shop-accordion__title mt-3"><a href="<%= user ? '/account' : '/auth/login' %>"><%= user ? 'My account' : 'Log in / Register' %></a></p>
         </nav>
 
         <div id="mobileDrawerNav"></div>

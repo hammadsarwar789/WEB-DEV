@@ -1,0 +1,91 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="MainContent" role="main">
+<%- include('../partials/flash') %>
+<%
+  function invalid(field) { return errors[field] ? ' is-invalid' : ''; }
+  function val(field) { return form[field] || ''; }
+%>
+<div class="checkout-page">
+<div class="container">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb product-breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/cart">Cart</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+        </ol>
+    </nav>
+
+    <h1 class="page-title">Checkout</h1>
+    <p class="cart-page-count">Logged in as <%= user.name %> (<%= user.email %>)</p>
+
+    <div class="row g-4 g-xl-5">
+        <div class="col-12 col-lg-7">
+            <!-- The browser checks the patterns first; the server checks them again (routes/checkout.js) -->
+            <form class="checkout-form" action="/checkout" method="POST">
+                <% if (Object.keys(errors).length) { %>
+                <div class="alert alert-danger" role="alert">Please fix the highlighted fields.</div>
+                <% } %>
+
+                <fieldset class="checkout-fieldset">
+                    <legend>Contact</legend>
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full name</label>
+                        <input id="fullName" name="fullName" class="form-control<%= invalid('fullName') %>" type="text" required
+                               pattern="[A-Za-z][A-Za-z .'\-]{2,49}" autocomplete="name" value="<%= val('fullName') %>"
+                               placeholder="e.g. Muhammad Hammad Sarwar" aria-describedby="fullName-error">
+                        <div id="fullName-error" class="invalid-feedback"><%= errors.fullName || 'Enter your full name (letters only, at least 3).' %></div>
+                    </div>
+                    <div class="mb-1">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input id="phone" name="phone" class="form-control<%= invalid('phone') %>" type="tel" required
+                               pattern="(\+92|0)3[0-9]{2}-?[0-9]{7}" autocomplete="tel" value="<%= val('phone') %>"
+                               placeholder="03XX-XXXXXXX" aria-describedby="phone-hint phone-error">
+                        <div id="phone-hint" class="form-text">Pakistani mobile number, e.g. 0311-1234567 or +923111234567.</div>
+                        <div id="phone-error" class="invalid-feedback"><%= errors.phone || 'Use a Pakistani mobile number, e.g. 0311-1234567.' %></div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="checkout-fieldset">
+                    <legend>Delivery</legend>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea id="address" name="address" class="form-control<%= invalid('address') %>" rows="2" required
+                                  minlength="10" maxlength="150" autocomplete="street-address"
+                                  placeholder="House, street, area" aria-describedby="address-error"><%= val('address') %></textarea>
+                        <div id="address-error" class="invalid-feedback"><%= errors.address || 'Enter your street address (10 to 150 characters).' %></div>
+                    </div>
+                    <div class="mb-1">
+                        <label for="city" class="form-label">City</label>
+                        <select id="city" name="city" class="form-select<%= invalid('city') %>" required aria-describedby="city-error">
+                            <option value="">Choose a city</option>
+                            <% cities.forEach(function (c) { %><option<%= val('city') === c ? ' selected' : '' %>><%= c %></option><% }) %>
+                        </select>
+                        <div id="city-error" class="invalid-feedback"><%= errors.city || 'Choose a city from the list.' %></div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-dark btn-lg checkout-submit">Place order (<%= formatPrice(cart.total) %>)</button>
+                <p class="order-summary__note">Cash on delivery. This is a student project - no real order is shipped.</p>
+            </form>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <%- include('../partials/order-summary', { showButtons: false }) %>
+            <ul class="checkout-items">
+                <% cart.lines.forEach(function (line) { %>
+                <li class="checkout-item">
+                    <img src="<%= line.product.image %>" alt="" width="60" height="80">
+                    <span><%= line.product.name %><br><small><%= line.product.color %><%= line.size ? ' / ' + line.size : '' %> &times; <%= line.quantity %></small></span>
+                    <strong><%= formatPrice(line.lineTotal) %></strong>
+                </li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+</div>
+</div>
+</main>
+
+<%- include('../partials/footer') %>

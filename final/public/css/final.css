@@ -78,3 +78,42 @@
 .admin-form .form-select {
     border-radius: 0;
 }
+
+/* Admin orders */
+.admin-card {
+    border: 1px solid var(--color-border-dark);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.admin-card h2 {
+    font-size: 1rem;
+    margin-bottom: var(--space-3);
+}
+
+.admin-filter .nav-link {
+    color: var(--color-text-main);
+    text-transform: capitalize;
+    border-radius: 0;
+}
+
+.admin-filter .nav-link.active {
+    background: var(--color-text-main);
+    color: var(--color-white);
+}
+
+/* Status pills */
+.status {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid currentColor;
+    margin-left: 0.25rem;
+}
+
+.status--pending   { color: #9a6700; }
+.status--shipped   { color: #0b5cad; }
+.status--delivered { color: #15803d; }
+.status--cancelled { color: #c1121f; }

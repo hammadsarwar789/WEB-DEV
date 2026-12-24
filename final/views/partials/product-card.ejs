@@ -18,5 +18,19 @@
         <h3 class="product-title"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
         <div class="product-price"><%= formatPrice(product.price) %></div>
         <div class="product-color-label"><%= product.color || product.category %></div>
+
+        <!-- Quick add: pick a size, then POST /cart/add/:id -->
+        <form class="card-add-form" action="/cart/add/<%= product.id %>" method="POST">
+            <input type="hidden" name="back" value="<%= currentPath %>">
+            <% if (product.sizes.length) { %>
+            <select name="size" class="form-select form-select-sm card-size-select" aria-label="Size for <%= product.name %>" required<%= product.stock === 0 ? ' disabled' : '' %>>
+                <option value="">Size</option>
+                <% product.sizes.forEach(function (s) { %><option value="<%= s %>"><%= s %></option><% }) %>
+            </select>
+            <% } else { %>
+            <select class="form-select form-select-sm card-size-select" aria-label="Size" disabled><option>One size</option></select>
+            <% } %>
+            <button type="submit" class="btn btn-dark btn-sm w-100"<%= product.stock === 0 ? ' disabled' : '' %>><%= product.stock === 0 ? 'Out of stock' : 'Add to Cart' %></button>
+        </form>
     </div>
 </article>

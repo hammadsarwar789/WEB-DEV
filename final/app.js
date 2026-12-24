@@ -6,9 +6,14 @@ const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
 const flash = require('connect-flash');
+const cookieParser = require('cookie-parser');
 const shopRoutes = require('./routes/shop');
 const adminRoutes = require('./routes/admin');
-const locals = require('./middleware/locals');
+const cartRoutes = require('./routes/cart');
+const checkoutRoutes = require('./routes/checkout');
+const accountRoutes = require('./routes/account');
+const authRoutes = require('./routes/auth');
+const { locals, defaults } = require('./middleware/locals');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 const app = express();
@@ -17,6 +22,7 @@ const PORT = process.env.PORT || 3000;
 // EJS: res.render('index') looks for views/index.ejs
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+Object.assign(app.locals, defaults); // values every view can rely on
 
 // CSS, images and browser scripts: /css/base.css is served from public/css/base.css
 app.use(express.static(path.join(__dirname, 'public')));
@@ -33,14 +39,19 @@ app.use(
     cookie: { httpOnly: true, sameSite: 'lax' } // httpOnly: browser JavaScript cannot read it
   })
 );
+app.use(cookieParser()); // fills req.cookies (the cart is a cookie)
 app.use(flash()); // adds req.flash(), needs the session
 
-// Data every page needs (header menu, price format)
+// Data every page needs (header menu, cart, flash messages)
 app.use(locals);
 
 // Pages
 app.use('/', shopRoutes);
 app.use('/admin', adminRoutes);
+app.use('/cart', cartRoutes);
+app.use('/checkout', checkoutRoutes);
+app.use('/account', accountRoutes);
+app.use('/auth', authRoutes);
 
 // Must stay last: 404 page, then the error handler
 app.use(notFound);
