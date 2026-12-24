@@ -41,3 +41,31 @@
 .shop-toolbar .shop-toolbar__search {
     flex: 1 1 220px;
 }
+
+/* Admin pages: same page layout as the cart page, plus a bar and a table */
+.admin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border-dark);
+}
+
+.admin-table th {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+}
+
+.admin-table a:not(.btn) {
+    color: var(--color-text-main);
+}
+
+.admin-thumb {
+    width: 48px;
+    height: 64px;
+    object-fit: cover;
+}

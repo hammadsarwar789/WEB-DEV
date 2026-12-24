@@ -1,0 +1,9 @@
+<%# Bar at the top of the admin pages. The Logout button only exists while the admin is logged in. %>
+<% if (isAdmin) { %>
+<div class="admin-bar">
+    <a href="/admin/products" class="shop-chip">Products</a>
+    <form action="/admin/logout" method="POST" class="ms-auto">
+        <button type="submit" class="btn btn-dark btn-sm">Logout</button>
+    </form>
+</div>
+<% } %>

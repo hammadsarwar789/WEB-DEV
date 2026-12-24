@@ -6,6 +6,13 @@ const { L } = require('../config/numbers');
 module.exports = async (req, res, next) => {
   res.locals.formatPrice = formatPrice;
   res.locals.L = L;
+  res.locals.isAdmin = Boolean(req.session.isAdmin);
+
+  // Messages saved by the previous request; reading them also deletes them.
+  // Visitors without a message are skipped, so they get no session or cookie.
+  const hasFlash = Boolean(req.session.flash);
+  res.locals.flashSuccess = hasFlash ? req.flash('success') : [];
+  res.locals.flashError = hasFlash ? req.flash('error') : [];
   res.locals.menuColumns = []; // default, so the error page can still draw the header
 
   // "Shop by Category" menu: one column per category, up to 5 products in each

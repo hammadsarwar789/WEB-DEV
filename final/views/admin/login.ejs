@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="MainContent" role="main" class="cart-page">
+    <%- include('../partials/flash') %>
+    <div class="container">
+        <div class="auth-card">
+            <h1 class="page-title">Admin login</h1>
+            <p class="auth-card__intro">For store staff only.</p>
+            <% if (error) { %><div class="alert alert-danger flash-alert" role="alert"><%= error %></div><% } %>
+
+            <form action="/admin/login" method="POST">
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <input id="password" name="password" type="password" class="form-control" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-dark btn-lg w-100">Log in</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

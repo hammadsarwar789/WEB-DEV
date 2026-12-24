@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="MainContent" role="main" class="cart-page">
+    <%- include('../partials/flash') %>
+    <div class="container">
+        <%- include('../partials/admin-nav') %>
+
+        <h1 class="page-title">Products</h1>
+        <p class="cart-page-count"><%= products.length %> products</p>
+
+        <div class="table-responsive">
+            <table class="table admin-table align-middle">
+                <thead>
+                    <tr><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(function (product) { %>
+                    <tr>
+                        <td><img src="<%= product.image || '/assets/logo/og-image.jpg' %>" alt="" class="admin-thumb" width="48" height="64"></td>
+                        <td><a href="/products/<%= product.id %>"><%= product.name %></a></td>
+                        <td><%= product.category %></td>
+                        <td><%= formatPrice(product.price) %></td>
+                        <td><%= product.stock %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

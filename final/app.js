@@ -4,7 +4,10 @@ require('dotenv').config({ quiet: true }); // copies the values in .env into pro
 const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
+const session = require('express-session');
+const flash = require('connect-flash');
 const shopRoutes = require('./routes/shop');
+const adminRoutes = require('./routes/admin');
 const locals = require('./middleware/locals');
 const { notFound, errorHandler } = require('./middleware/errors');
 
@@ -18,11 +21,26 @@ app.set('views', path.join(__dirname, 'views'));
 // CSS, images and browser scripts: /css/base.css is served from public/css/base.css
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Form data: puts the fields of a POST form in req.body
+app.use(express.urlencoded({ extended: false }));
+
+// Session: the browser only keeps a signed id in a cookie, the data stays on the server
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false, // no cookie until something is stored
+    cookie: { httpOnly: true, sameSite: 'lax' } // httpOnly: browser JavaScript cannot read it
+  })
+);
+app.use(flash()); // adds req.flash(), needs the session
+
 // Data every page needs (header menu, price format)
 app.use(locals);
 
 // Pages
 app.use('/', shopRoutes);
+app.use('/admin', adminRoutes);
 
 // Must stay last: 404 page, then the error handler
 app.use(notFound);

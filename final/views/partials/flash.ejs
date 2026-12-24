@@ -1,0 +1,7 @@
+<%# Flash messages: shown once after a redirect %>
+<% if (flashSuccess.length || flashError.length) { %>
+<div class="container flash-messages">
+    <% flashSuccess.forEach(function (msg) { %><div class="alert alert-success flash-alert" role="status"><%= msg %></div><% }) %>
+    <% flashError.forEach(function (msg) { %><div class="alert alert-danger flash-alert" role="alert"><%= msg %></div><% }) %>
+</div>
+<% } %>
