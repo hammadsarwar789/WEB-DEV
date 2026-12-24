@@ -32,18 +32,15 @@ async function locals(req, res, next) {
     res.locals.flashError = req.flash('error');
   }
 
-  // "Shop by Category" menu: one column per category, up to 5 products in each
-  const columns = [];
-  const products = await Product.find({}, 'name color category').sort('category name');
-  for (const product of products) {
-    let column = columns.find((c) => c.category === product.category);
-    if (!column) {
-      column = { category: product.category, products: [] };
-      columns.push(column);
-    }
-    if (column.products.length < 5) column.products.push(product);
-  }
-  res.locals.menuColumns = columns;
+  // "Shop by Category" menu: one column per category. limit(5) makes MongoDB send only
+  // the 5 products the menu shows, however many products the shop has.
+  const columns = await Promise.all(
+    Product.CATEGORIES.map(async (category) => ({
+      category,
+      products: await Product.find({ category }, 'name color').sort('name').limit(5)
+    }))
+  );
+  res.locals.menuColumns = columns.filter((column) => column.products.length > 0);
 
   res.locals.cart = await loadCart(req);
   next();

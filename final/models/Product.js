@@ -34,6 +34,9 @@ const productSchema = new mongoose.Schema(
   { timestamps: true } // adds createdAt and updatedAt
 );
 
+// Index for the header menu: finds the first products of a category without reading them all
+productSchema.index({ category: 1, name: 1 });
+
 // product.photos = main photo first, then the others (calculated, not stored)
 productSchema.virtual('photos').get(function () {
   return [this.image, ...this.morePhotos].filter(Boolean);
