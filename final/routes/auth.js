@@ -31,11 +31,12 @@ router.get('/register', (req, res) => {
 
 // Register Handle
 router.post('/register', async (req, res, next) => {
-  const name = String(req.body.name || '').trim();
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
-  const confirm = String(req.body.confirmPassword || '');
-  const nextUrl = safeNext(req.body.next, '');
+  const body = req.body || {}; // undefined when the request has no form
+  const name = String(body.name || '').trim();
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  const confirm = String(body.confirmPassword || '');
+  const nextUrl = safeNext(body.next, '');
 
   const errors = {};
   if (!PATTERNS.name.test(name)) errors.name = 'Enter your name (letters only, at least 3).';
@@ -66,9 +67,10 @@ router.post('/register', async (req, res, next) => {
 
 // Login Handle
 router.post('/login', async (req, res, next) => {
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
-  const nextUrl = safeNext(req.body.next, '');
+  const body = req.body || {}; // undefined when the request has no form
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  const nextUrl = safeNext(body.next, '');
 
   try {
     const user = await User.findOne({ email });

@@ -17,9 +17,10 @@ function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// Query values can be missing or repeated (?q=a&q=b gives an array), so only accept text
+// Query values can be missing or repeated (?q=a&q=b gives an array), so only accept text.
+// The invisible null character (%00) is removed, because MongoDB does not allow it in a search.
 function text(value) {
-  return typeof value === 'string' ? value.trim() : '';
+  return typeof value === 'string' ? value.replaceAll('\0', '').trim() : '';
 }
 
 // GET /?q=&category=&sort=&page= : home page with search, filter, sort and pages
