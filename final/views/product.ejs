@@ -65,7 +65,7 @@
                     </fieldset>
                     <% } %>
                     <div class="mt-4">
-                        <label for="productQty" class="product-label">Quantity (at most <%= MAX_PER_PRODUCT %>)</label>
+                        <label for="productQty" class="product-label">Quantity (at most <%= Math.min(MAX_PER_PRODUCT, product.stock) %>)</label>
                         <div class="input-group qty-group" data-stepper>
                             <button type="button" class="btn btn-outline-dark" data-step="-1" aria-label="Decrease quantity">&minus;</button>
                             <input type="number" id="productQty" name="quantity" class="form-control text-center" value="1" min="1" max="<%= Math.max(Math.min(MAX_PER_PRODUCT, product.stock), 1) %>" inputmode="numeric">
