@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+    <!-- =========================================================================
+         SECTION 3: MAIN CONTENT (Hero Video + Category Rows)
+         ========================================================================= -->
+    <main id="MainContent" role="main">
+
+        <!-- Hero: campaign video from the live site (muted, looping, decorative) -->
+        <section class="hero-section" aria-label="A Theory of Company">
+            <video class="hero-video" autoplay muted loop playsinline preload="auto" width="720" height="990" aria-hidden="true">
+                <source src="/assets/videos/hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay">
+                <h1 class="hero-title">A THEORY OF COMPANY</h1>
+                <div class="hero-btn-group">
+                    <a href="#section-new" class="btn btn-light">Shop Woman</a>
+                    <a href="#section-new" class="btn btn-light">Shop Man</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Category Rows (New, Shoes, Jackets & Coats, Sweaters, Bags) -->
+        <div id="homepageCatalogRows"></div>
+
+    </main>
+
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

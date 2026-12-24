@@ -90,7 +90,7 @@
         const title = document.createElement("h3");
         title.className = "product-title";
         const link = document.createElement("a");
-        link.href = `product.html?id=${encodeURIComponent(product.id)}`;   // product.html reads ?id= (js/product-page.js)
+        link.href = `/products/${encodeURIComponent(product.id)}`;
         link.textContent = product.name;
         title.appendChild(link);
 

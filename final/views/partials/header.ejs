@@ -1,0 +1,121 @@
+    <!-- Accessible Skip to Content -->
+    <a href="#MainContent" class="skip-to-content">Skip to content</a>
+
+    <!-- =========================================================================
+         SECTION 1: ANNOUNCEMENT BAR
+         ========================================================================= -->
+    <aside class="announcement-bar" aria-label="Store Announcements">
+        <div class="container">
+            <div class="announcement-slider">
+                <div class="announcement-slide active">
+                    <a href="#shipping-policy">FREE SHIPPING ON ORDERS ABOVE RS. 2500</a>
+                </div>
+                <div class="announcement-slide">
+                    <a href="#winter-collection">NEW IN: FALL WINTER '26 COLLECTION NOW LIVE</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================================================================
+         SECTION 2: HEADER WITH DESKTOP MEGA MENU & SEARCH OVERLAY
+         ========================================================================= -->
+    <header class="site-header" role="banner">
+        <div class="container">
+            <!-- Bootstrap .navbar lays out the row: logo | menu | icons -->
+            <div class="navbar navbar-expand-lg flex-nowrap header-inner">
+
+                <!-- Left: Hamburger Button (Mobile) -->
+                <div class="header-left">
+                    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open mobile navigation menu" aria-expanded="false">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+
+                <!-- Center: Brand Logo -->
+                <div class="header-logo">
+                    <a href="/" class="navbar-brand" aria-label="Lama Retail Homepage">
+                        <!-- WEBP logo, with the PNG kept as the alternate for browsers without WEBP -->
+                        <picture>
+                            <source srcset="/assets/logo/logo.webp" type="image/webp">
+                            <img
+                                src="/assets/logo/logo.png"
+                                alt="Lama Retail Logo"
+                                width="140"
+                                height="46"
+                            >
+                        </picture>
+                    </a>
+                </div>
+
+                <!-- Desktop Mega Navigation (Populated by js/menu.js) -->
+                <nav class="desktop-nav" aria-label="Desktop Primary Navigation">
+                    <ul class="navbar-nav nav-list" id="desktopNavList"></ul>
+                </nav>
+
+                <!-- Right: Action Icons (Search, Login, Cart) -->
+                <div class="header-right d-flex align-items-center gap-1">
+                    <!-- Search Icon Trigger -->
+                    <button type="button" id="searchTriggerBtn" class="header-icon-btn" aria-label="Open search dialog" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Account / Login Link -->
+                    <a href="#login" class="header-icon-btn header-auth-link" aria-label="Log in to customer account">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+
+                    <!-- Cart Trigger Button with Live Quantity Badge -->
+                    <button type="button" id="cartTriggerBtn" class="header-icon-btn" aria-label="View shopping bag" aria-haspopup="dialog">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="headerCartBadge" class="cart-count-badge badge rounded-pill text-bg-dark" data-count="0">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Full-Width Search Overlay -->
+        <div id="searchOverlay" class="search-overlay" role="region" aria-label="Site Search">
+            <div class="container">
+                <form id="searchForm" class="search-form">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="SEARCH PRODUCTS, CATEGORIES, OR STYLES..."
+                        aria-label="Search term"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="search-submit-btn">Search</button>
+                    <button type="button" id="searchCloseBtn" class="search-close-btn" aria-label="Close search overlay">
+                        &times;
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Left Slide-In Navigation Drawer -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+        <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">MENU</span>
+            <button type="button" id="mobileDrawerClose" class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-content">
+            <div id="mobileDrawerNav"></div>
+        </div>
+    </aside>

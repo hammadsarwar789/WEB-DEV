@@ -164,7 +164,7 @@
     function productImages(slug, count) {
         const images = [];
         for (let n = 1; n <= (count || 3); n++) {
-            images.push(`./assets/products/${slug}-${n}.jpg`);
+            images.push(`/assets/products/${slug}-${n}.jpg`);
         }
         return images;
     }

@@ -30,8 +30,8 @@
                 viewAllHref: "#shoes-all",
                 bottomCountText: "View all 83 products",
                 banner: {
-                    desktop: "./assets/banners/shoes-desktop.jpg",
-                    mobile: "./assets/banners/shoes-mobile.jpg",
+                    desktop: "/assets/banners/shoes-desktop.jpg",
+                    mobile: "/assets/banners/shoes-mobile.jpg",
                     badge: "NEW",
                     title: "SHOES",
                     subtitle: "WEARING NOW",
@@ -50,8 +50,8 @@
                 viewAllHref: "#jackets-all",
                 bottomCountText: "View all 28 products",
                 banner: {
-                    desktop: "./assets/banners/jackets-desktop.jpg",
-                    mobile: "./assets/banners/jackets-mobile.jpg",
+                    desktop: "/assets/banners/jackets-desktop.jpg",
+                    mobile: "/assets/banners/jackets-mobile.jpg",
                     badge: "NEW",
                     title: "JACKETS & COATS",
                     buttons: [
@@ -69,8 +69,8 @@
                 viewAllHref: "#sweaters-all",
                 bottomCountText: "View all 12 products",
                 banner: {
-                    desktop: "./assets/banners/sweaters-desktop.jpg",
-                    mobile: "./assets/banners/sweaters-mobile.jpg",
+                    desktop: "/assets/banners/sweaters-desktop.jpg",
+                    mobile: "/assets/banners/sweaters-mobile.jpg",
                     badge: "NEW",
                     title: "SWEATERS & CARDIGANS",
                     buttons: [
@@ -88,8 +88,8 @@
                 viewAllHref: "#bags-all",
                 bottomCountText: "View all 42 products",
                 banner: {
-                    desktop: "./assets/banners/bags-desktop.jpg",
-                    mobile: "./assets/banners/bags-mobile.jpg",
+                    desktop: "/assets/banners/bags-desktop.jpg",
+                    mobile: "/assets/banners/bags-mobile.jpg",
                     badge: "NEW",
                     title: "BAGS",
                     buttons: [

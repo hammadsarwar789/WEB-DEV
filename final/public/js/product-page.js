@@ -31,9 +31,9 @@
         const formatPrice = data.formatPrice;
         const products = data.PRODUCTS;
 
-        // 1. Which product? product.html?id=prod-new-1 (no or unknown id = first product)
-        const params = new URLSearchParams(window.location.search);
-        const product = products.find(p => p.id === params.get("id")) || products[0];
+        // 1. Which product? The id is the last part of the URL: /products/prod-new-1 (unknown id = first product)
+        const id = window.location.pathname.split("/").pop();
+        const product = products.find(p => p.id === id) || products[0];
         const category = CATEGORIES[product.row] || "Shop";
 
         function setText(id, text) {
@@ -55,7 +55,7 @@
         const categoryLink = document.getElementById("productCategoryLink");
         if (categoryLink) {
             categoryLink.textContent = category;
-            categoryLink.href = `index.html#section-${product.row}`;
+            categoryLink.href = `/#section-${product.row}`;
         }
 
         // 3. Photo gallery: one thumbnail button per photo; clicking it swaps the big photo
