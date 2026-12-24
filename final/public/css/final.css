@@ -69,3 +69,12 @@
     height: 64px;
     object-fit: cover;
 }
+
+.admin-form {
+    max-width: 900px;
+}
+
+.admin-form .form-control,
+.admin-form .form-select {
+    border-radius: 0;
+}

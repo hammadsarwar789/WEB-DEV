@@ -94,6 +94,13 @@
             });
         });
 
+        // Admin: forms with data-confirm ask before they are sent (Delete)
+        document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+            form.addEventListener("submit", function (e) {
+                if (!window.confirm(form.dataset.confirm)) e.preventDefault();
+            });
+        });
+
         // 6a. Sort drop-down on the shop page submits straight away
         document.querySelectorAll("select[data-autosubmit]").forEach(function (select) {
             select.addEventListener("change", function () { select.form.submit(); });

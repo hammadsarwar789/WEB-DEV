@@ -1,7 +1,7 @@
 // Public shop pages: the home page and the product page.
 const express = require('express');
-const mongoose = require('mongoose');
 const Product = require('../models/Product');
+const { findProduct, productNotFound } = require('../utils/products');
 const { S } = require('../config/numbers'); // products per page
 
 const router = express.Router();
@@ -54,16 +54,8 @@ router.get('/', async (req, res) => {
 
 // GET /products/:id : one product
 router.get('/products/:id', async (req, res) => {
-  const { id } = req.params;
-  // An id like "abc" would make findById throw, so check it first
-  const product = mongoose.isValidObjectId(id) ? await Product.findById(id) : null;
-
-  if (!product) {
-    return res.status(404).render('error', {
-      title: 'Product not found',
-      message: 'This product does not exist or is no longer available.'
-    });
-  }
+  const product = await findProduct(req.params.id);
+  if (!product) return productNotFound(res);
 
   // "You may also like": other products of the same category
   const related = await Product.find({ category: product.category, _id: { $ne: product._id } }).limit(4);

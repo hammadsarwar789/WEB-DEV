@@ -1,0 +1,70 @@
+<%# One form for "new" and "edit". Needs: title, action, form (values), errors, categories %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="MainContent" role="main" class="cart-page">
+    <div class="container">
+        <%- include('../partials/admin-nav') %>
+
+        <h1 class="page-title"><%= title %></h1>
+
+        <% if (errors.length) { %>
+        <div class="alert alert-danger flash-alert" role="alert">
+            <ul class="mb-0">
+                <% errors.forEach(function (message) { %><li><%= message %></li><% }) %>
+            </ul>
+        </div>
+        <% } %>
+
+        <!-- novalidate: the browser does not check the fields, so the server (Mongoose) messages are shown -->
+        <form action="<%= action %>" method="POST" class="admin-form" novalidate>
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label for="name" class="form-label">Name</label>
+                    <input id="name" name="name" class="form-control" value="<%= form.name %>">
+                </div>
+                <div class="col-md-4">
+                    <label for="category" class="form-label">Category</label>
+                    <select id="category" name="category" class="form-select">
+                        <option value="">Choose a category</option>
+                        <% categories.forEach(function (c) { %>
+                        <option value="<%= c %>"<%= c === form.category ? ' selected' : '' %>><%= c %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="price" class="form-label">Price (Rs.)</label>
+                    <input id="price" name="price" inputmode="decimal" class="form-control" value="<%= form.price %>">
+                </div>
+                <div class="col-6 col-md-4">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input id="stock" name="stock" inputmode="numeric" class="form-control" value="<%= form.stock %>" placeholder="10">
+                </div>
+                <div class="col-md-4">
+                    <label for="color" class="form-label">Colour</label>
+                    <input id="color" name="color" class="form-control" value="<%= form.color %>">
+                </div>
+                <div class="col-md-8">
+                    <label for="image" class="form-label">Main photo (path or link)</label>
+                    <input id="image" name="image" class="form-control" value="<%= form.image %>" placeholder="/assets/products/wind-breaker-beige-1.jpg">
+                </div>
+                <div class="col-md-4">
+                    <label for="sizes" class="form-label">Sizes (separate with commas)</label>
+                    <input id="sizes" name="sizes" class="form-control" value="<%= form.sizes %>" placeholder="S, M, L">
+                </div>
+                <div class="col-12">
+                    <label for="morePhotos" class="form-label">More photos (one per line)</label>
+                    <textarea id="morePhotos" name="morePhotos" class="form-control" rows="2"><%= form.morePhotos %></textarea>
+                </div>
+                <div class="col-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" class="form-control" rows="3"><%= form.description %></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-dark mt-4">Save product</button>
+            <a href="/admin/products" class="btn btn-outline-dark mt-4">Cancel</a>
+        </form>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
