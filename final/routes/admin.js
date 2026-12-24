@@ -10,8 +10,9 @@ const router = express.Router();
 // Form text -> product fields. Spaces around every value are removed first, because
 // Mongoose turns " " into the number 0, but "" into "no value" (so "required" works).
 function productFromForm(body) {
-  const field = (name) => String(body[name] ?? '').trim();
-  const list = (name, separator) => field(name).split(separator).map((item) => item.trim()).filter(Boolean);
+  // A field the request does not have stays undefined, so an edit leaves it unchanged
+  const field = (name) => (body[name] === undefined ? undefined : String(body[name]).trim());
+  const list = (name, separator) => (field(name) || '').split(separator).map((item) => item.trim()).filter(Boolean);
 
   return {
     name: field('name'),
