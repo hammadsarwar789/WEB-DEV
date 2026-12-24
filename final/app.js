@@ -16,6 +16,14 @@ const authRoutes = require('./routes/auth');
 const { locals, defaults } = require('./middleware/locals');
 const { notFound, errorHandler } = require('./middleware/errors');
 
+// Stop now if a setting is missing, instead of showing a 500 error on every page
+const missing = ['MONGO_URI', 'SESSION_SECRET', 'ADMIN_PASSWORD'].filter((name) => !process.env[name]?.trim());
+if (missing.length) {
+  console.error(`Missing in .env: ${missing.join(', ')}`);
+  console.error('Copy .env.example to .env and fill in every value.');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
