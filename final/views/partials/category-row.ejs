@@ -1,0 +1,33 @@
+<%# One category of the home page, same markup and classes as my Assignment 2: banner, title bar, sideways-scrolling cards.
+    Needs: row = { file, category, subtitle, products } %>
+<% var link = '/?category=' + encodeURIComponent(row.category) + '#products'; %>
+<section class="category-section" aria-label="<%= row.category %>">
+    <div class="category-banner">
+        <picture>
+            <source media="(max-width: 767px)" srcset="/assets/banners/<%= row.file %>-mobile.jpg">
+            <img src="/assets/banners/<%= row.file %>-desktop.jpg" alt="" width="1920" height="750" loading="lazy" decoding="async">
+        </picture>
+        <div class="category-banner-overlay">
+            <span class="category-banner-badge">NEW</span>
+            <h2 class="category-banner-title"><%= row.category.toUpperCase() %></h2>
+            <% if (row.subtitle) { %><p class="category-banner-subtitle"><%= row.subtitle %></p><% } %>
+            <div class="category-banner-btns">
+                <a href="<%= link %>" class="btn btn-light">Shop <%= row.category %></a>
+            </div>
+        </div>
+    </div>
+
+    <% if (row.products.length) { %>
+    <div class="container category-section__products">
+        <div class="row-header-bar">
+            <h2 class="row-main-title"><%= row.category %></h2>
+            <a class="row-view-all-link" href="<%= link %>">View all</a>
+        </div>
+        <div class="carousel-track row flex-nowrap row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+            <% row.products.forEach(function (product) { %>
+            <div class="col"><%- include('product-card', { product: product }) %></div>
+            <% }) %>
+        </div>
+    </div>
+    <% } %>
+</section>

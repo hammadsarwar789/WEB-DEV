@@ -12,6 +12,14 @@ const SORTS = {
   price_desc: { price: -1, _id: 1 }
 };
 
+// The category banners of the home page, as in my Assignment 2
+const BANNERS = [
+  { file: 'shoes', category: 'Shoes', subtitle: 'WEARING NOW' },
+  { file: 'jackets', category: 'Jackets & Coats' },
+  { file: 'sweaters', category: 'Sweaters & Cardigans' },
+  { file: 'bags', category: 'Bags' }
+];
+
 // Puts a backslash before special regex characters, so a search for "(" looks for a real bracket
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -47,9 +55,19 @@ router.get('/', async (req, res) => {
 
   const categories = await Product.distinct('category');
 
+  // 4. Under the grid: a banner per category, with its newest 5 products on the plain home page.
+  // Search results, one category and later pages show only the banners.
+  const plainHome = !q && !category && page === 1;
+  const rows = await Promise.all(
+    BANNERS.map(async (banner) => ({
+      ...banner,
+      products: plainHome ? await Product.find({ category: banner.category }).sort(SORTS.newest).limit(5) : []
+    }))
+  );
+
   res.render('index', {
     title: 'LAMA RETAIL – Lama Retail',
-    products, total, page, totalPages, categories, q, category, sort
+    products, total, page, totalPages, categories, q, category, sort, rows
   });
 });
 

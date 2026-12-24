@@ -117,3 +117,8 @@
 .status--shipped   { color: #0b5cad; }
 .status--delivered { color: #15803d; }
 .status--cancelled { color: #c1121f; }
+
+/* Product row under a category banner */
+.category-section__products {
+    padding-bottom: var(--space-12);
+}

@@ -54,26 +54,9 @@
         <% } %>
     </section>
 
-    <!-- Category banners from Assignment 2 -->
-    <% [
-        { file: 'shoes', category: 'Shoes' },
-        { file: 'jackets', category: 'Jackets & Coats' },
-        { file: 'sweaters', category: 'Sweaters & Cardigans' },
-        { file: 'bags', category: 'Bags' }
-    ].forEach(function (b) { %>
-    <section class="category-banner" aria-label="<%= b.category %>">
-        <picture>
-            <source media="(max-width: 767px)" srcset="/assets/banners/<%= b.file %>-mobile.jpg">
-            <img src="/assets/banners/<%= b.file %>-desktop.jpg" alt="" width="1920" height="750" loading="lazy" decoding="async">
-        </picture>
-        <div class="category-banner-overlay">
-            <span class="category-banner-badge">NEW</span>
-            <h2 class="category-banner-title"><%= b.category.toUpperCase() %></h2>
-            <div class="category-banner-btns">
-                <a href="/?category=<%= encodeURIComponent(b.category) %>#products" class="btn btn-light">Shop <%= b.category %></a>
-            </div>
-        </div>
-    </section>
+    <!-- Category banners and product rows from Assignment 2 -->
+    <% rows.forEach(function (row) { %>
+    <%- include('partials/category-row', { row: row }) %>
     <% }) %>
 </main>
 
